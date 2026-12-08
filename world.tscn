@@ -1,3 +1,42 @@
 [gd_scene format=3 uid="uid://xvxmqh8qamdq"]
 
-[node name="World" type="Node2D" unique_id=2133522092]
+[ext_resource type="Script" uid="uid://crhfn6v57v7f0" path="res://world.gd" id="1_f3sb7"]
+
+[node name="World" type="Node2D" unique_id=2133522092 node_paths=PackedStringArray("map_point_nodes", "start_point_nodes", "end_point_node")]
+script = ExtResource("1_f3sb7")
+map_point_nodes = {
+NodePath("Marker2D7"): NodePath("Marker2D6"),
+NodePath("Marker2D6"): NodePath("Marker2D5"),
+NodePath("Marker2D5"): NodePath("Marker2D3"),
+NodePath("Marker2D3"): NodePath("Marker2D2"),
+NodePath("Marker2D2"): NodePath("Marker2D"),
+NodePath("Marker2D8"): NodePath("Marker2D4"),
+NodePath("Marker2D4"): NodePath("Marker2D3"),
+NodePath("Marker2D"): null
+}
+start_point_nodes = [NodePath("Marker2D7"), NodePath("Marker2D8")]
+end_point_node = NodePath("Marker2D")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=304778135]
+position = Vector2(486, 215)
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=804855633]
+position = Vector2(593, 354)
+
+[node name="Marker2D3" type="Marker2D" parent="." unique_id=444938927]
+position = Vector2(846, 508)
+
+[node name="Marker2D4" type="Marker2D" parent="." unique_id=732872541]
+position = Vector2(1143, 352)
+
+[node name="Marker2D5" type="Marker2D" parent="." unique_id=832309717]
+position = Vector2(1111, 763)
+
+[node name="Marker2D6" type="Marker2D" parent="." unique_id=1153349385]
+position = Vector2(1458, 763)
+
+[node name="Marker2D7" type="Marker2D" parent="." unique_id=565839909]
+position = Vector2(1703, 751)
+
+[node name="Marker2D8" type="Marker2D" parent="." unique_id=1999390273]
+position = Vector2(1409, 457)
