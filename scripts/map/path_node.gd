@@ -3,7 +3,7 @@ extends Node2D
 class_name PathNode
 
 const MARKER_RADIUS := 10
-const CONNECT_LINE_EDGE_BREAK := 10
+const CONNECT_LINE_EDGE_BREAK := 40
 
 @export var global_move := true
 

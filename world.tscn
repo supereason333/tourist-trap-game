@@ -3,12 +3,14 @@
 [ext_resource type="Script" uid="uid://crhfn6v57v7f0" path="res://world.gd" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://bt2sgpokxbx6w" path="res://scripts/map/path_node.gd" id="2_fj7yv"]
 
-[node name="World" type="Node2D" unique_id=2133522092]
-position = Vector2(0, -1)
+[node name="World" type="Node2D" unique_id=2133522092 node_paths=PackedStringArray("path_tree_root")]
 script = ExtResource("1_f3sb7")
+path_tree_root = NodePath("PathNode")
 
 [node name="PathNode" type="Node2D" parent="." unique_id=2039909187]
+position = Vector2(180, 136)
 script = ExtResource("2_fj7yv")
+global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
 [node name="PathNode" type="Node2D" parent="PathNode" unique_id=1365220796]
@@ -22,17 +24,17 @@ script = ExtResource("2_fj7yv")
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
 [node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode" unique_id=1160363203]
-position = Vector2(573, 0)
+position = Vector2(968, 39)
 script = ExtResource("2_fj7yv")
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
 [node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode" unique_id=144161716]
-position = Vector2(395, 212)
+position = Vector2(96, 64)
 script = ExtResource("2_fj7yv")
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
 [node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=730891629]
-position = Vector2(49, 178)
+position = Vector2(-47, 287)
 script = ExtResource("2_fj7yv")
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
