@@ -25,6 +25,12 @@ window/stretch/aspect="expand"
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
+[file_customization]
+
+folder_colors={
+"res://utils/": "pink"
+}
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

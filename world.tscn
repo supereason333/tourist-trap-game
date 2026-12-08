@@ -1,42 +1,72 @@
 [gd_scene format=3 uid="uid://xvxmqh8qamdq"]
 
 [ext_resource type="Script" uid="uid://crhfn6v57v7f0" path="res://world.gd" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://bt2sgpokxbx6w" path="res://scripts/map/path_node.gd" id="2_fj7yv"]
 
-[node name="World" type="Node2D" unique_id=2133522092 node_paths=PackedStringArray("map_point_nodes", "start_point_nodes", "end_point_node")]
+[node name="World" type="Node2D" unique_id=2133522092]
+position = Vector2(0, -1)
 script = ExtResource("1_f3sb7")
-map_point_nodes = {
-NodePath("Marker2D7"): NodePath("Marker2D6"),
-NodePath("Marker2D6"): NodePath("Marker2D5"),
-NodePath("Marker2D5"): NodePath("Marker2D3"),
-NodePath("Marker2D3"): NodePath("Marker2D2"),
-NodePath("Marker2D2"): NodePath("Marker2D"),
-NodePath("Marker2D8"): NodePath("Marker2D4"),
-NodePath("Marker2D4"): NodePath("Marker2D3"),
-NodePath("Marker2D"): null
-}
-start_point_nodes = [NodePath("Marker2D7"), NodePath("Marker2D8")]
-end_point_node = NodePath("Marker2D")
 
-[node name="Marker2D" type="Marker2D" parent="." unique_id=304778135]
-position = Vector2(486, 215)
+[node name="PathNode" type="Node2D" parent="." unique_id=2039909187]
+script = ExtResource("2_fj7yv")
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="Marker2D2" type="Marker2D" parent="." unique_id=804855633]
-position = Vector2(593, 354)
+[node name="PathNode" type="Node2D" parent="PathNode" unique_id=1365220796]
+position = Vector2(207, 197)
+script = ExtResource("2_fj7yv")
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="Marker2D3" type="Marker2D" parent="." unique_id=444938927]
-position = Vector2(846, 508)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode" unique_id=1389932999]
+position = Vector2(213, -36)
+script = ExtResource("2_fj7yv")
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="Marker2D4" type="Marker2D" parent="." unique_id=732872541]
-position = Vector2(1143, 352)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode" unique_id=1160363203]
+position = Vector2(573, 0)
+script = ExtResource("2_fj7yv")
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="Marker2D5" type="Marker2D" parent="." unique_id=832309717]
-position = Vector2(1111, 763)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode" unique_id=144161716]
+position = Vector2(395, 212)
+script = ExtResource("2_fj7yv")
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="Marker2D6" type="Marker2D" parent="." unique_id=1153349385]
-position = Vector2(1458, 763)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=730891629]
+position = Vector2(49, 178)
+script = ExtResource("2_fj7yv")
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="Marker2D7" type="Marker2D" parent="." unique_id=565839909]
-position = Vector2(1703, 751)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1587260952]
+position = Vector2(-112, 178)
+script = ExtResource("2_fj7yv")
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="Marker2D8" type="Marker2D" parent="." unique_id=1999390273]
-position = Vector2(1409, 457)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1705472634]
+position = Vector2(-377, -92)
+script = ExtResource("2_fj7yv")
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1029843565]
+position = Vector2(-354, -91)
+script = ExtResource("2_fj7yv")
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=697450122]
+position = Vector2(-315, 52)
+script = ExtResource("2_fj7yv")
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode2" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1821866256]
+position = Vector2(-217, 154)
+script = ExtResource("2_fj7yv")
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode2" unique_id=242408969]
+position = Vector2(-322, 52)
+script = ExtResource("2_fj7yv")
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode2/PathNode" unique_id=1136077106]
+position = Vector2(-244, -20)
+script = ExtResource("2_fj7yv")
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
