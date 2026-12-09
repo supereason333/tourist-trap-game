@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyLib" format=3 uid="uid://du0lcqungd5ti"]
+
+[ext_resource type="PackedScene" uid="uid://bjx7pxrtib1b0" path="res://scenes/enemies/enemy.tscn" id="1_ltqux"]
+[ext_resource type="Script" uid="uid://b53gkpm3pe1hk" path="res://scripts/enemy/enemy_lib.gd" id="1_lwkcf"]
+
+[resource]
+script = ExtResource("1_lwkcf")
+lib = Dictionary[StringName, PackedScene]({
+&"enemy": ExtResource("1_ltqux")
+})
+metadata/_custom_type_script = "uid://b53gkpm3pe1hk"

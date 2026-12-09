@@ -1,10 +1,16 @@
 extends Node2D
+class_name GameWorld
 
 @export var path_tree_root:PathNode
 
+var points_amount := 0
 var points:PackedVector2Array	# end is always index = 0
 var connections:PackedInt32Array
 var starts:PackedInt32Array
+var start_pos:PackedVector2Array
+var start_move_dirs:PackedVector2Array
+
+var lost_revenue := 0.0
 
 func _ready() -> void:
 	initialise_from_path_tree()
@@ -16,6 +22,15 @@ func initialise_from_path_tree() -> void:
 
 	_process_path_node(path_tree_root, -1)
 	path_tree_root.queue_free()
+
+	points_amount = points.size()
+
+	for i in starts:
+		var start := points[i]
+		start_pos.append(start)
+		var next := points[get_next_point(i)]
+		start_move_dirs.append((next - start).normalized())
+
 
 # recursive function to map nodes onto graph
 func _process_path_node(node: PathNode, parent_index: int) -> void:
@@ -40,3 +55,7 @@ func _draw() -> void:
 		if connections[p] == -1: continue
 		var to := points[connections[p]]
 		draw_line(points[p], to, Color.WHITE, 1)
+
+func get_next_point(cur: int) -> int:
+	if cur < 0 or cur >= points_amount: return -1
+	return connections[cur]

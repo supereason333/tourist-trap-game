@@ -1,0 +1,43 @@
+extends Node
+class_name SpawnController
+
+@export var spawn_node:Node2D
+
+var current_wave = -1
+
+var world:GameWorld
+
+func _ready() -> void:
+	if owner is GameWorld:
+		world = owner
+	else:
+		queue_free()
+
+func spawn_wave(wave: int) -> bool:
+	return false
+
+func next_wave() -> void:
+	await get_tree().process_frame
+	spawn_wave(current_wave + 1)
+
+func wait(secs:float) -> void:
+	await get_tree().create_timer(secs).timeout
+
+func spawn(id: StringName, start: int = 0, amount: int = 1, secs: float = 1.0) -> void:
+	if amount < 1: return
+	if amount == 1:
+		spawn_singular(id, start)
+	else:
+		for i in amount:
+			spawn_singular(id, start)
+			await wait(secs)
+
+func spawn_singular(id: StringName, start: int = 0) -> void:
+	var enemy := Global.enemy_lib.get_new(id)
+	if !enemy: return
+	enemy.position = world.start_pos[start]
+	enemy.target = world.get_next_point(world.starts[start])
+	enemy.move_dir = world.start_move_dirs[start]
+	enemy.target_pos = world.points[enemy.target]
+
+	spawn_node.add_child(enemy)

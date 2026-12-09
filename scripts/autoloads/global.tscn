@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://csmbqmvve0kq"]
+
+[ext_resource type="Script" uid="uid://bkihqa0pojksp" path="res://scripts/autoloads/global.gd" id="1_c0f45"]
+[ext_resource type="Resource" uid="uid://du0lcqungd5ti" path="res://resources/lib/enemy_lib.tres" id="2_deew3"]
+
+[node name="Global" type="Node" unique_id=1352998663]
+script = ExtResource("1_c0f45")
+enemy_lib = ExtResource("2_deew3")

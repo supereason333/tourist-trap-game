@@ -14,6 +14,10 @@ config/name="tourist trap"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*uid://csmbqmvve0kq"
+
 [display]
 
 window/size/viewport_width=1920
@@ -28,12 +32,14 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 [file_customization]
 
 folder_colors={
+"res://scripts/": "red",
 "res://utils/": "pink"
 }
 
 [physics]
 
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 
