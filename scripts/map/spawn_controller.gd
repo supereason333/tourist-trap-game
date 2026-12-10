@@ -1,6 +1,10 @@
 extends Node
 class_name SpawnController
 
+signal wave_finished(wave: int)
+signal wave_started(wave: int)
+signal all_finished
+
 @export var spawn_node:Node2D
 
 var current_wave = -1
@@ -16,9 +20,10 @@ func _ready() -> void:
 func spawn_wave(wave: int) -> bool:
 	return false
 
-func next_wave() -> void:
+func next_wave():
 	await get_tree().process_frame
-	spawn_wave(current_wave + 1)
+	if !await spawn_wave(current_wave + 1):
+		all_finished.emit()
 
 func wait(secs:float) -> void:
 	await get_tree().create_timer(secs).timeout

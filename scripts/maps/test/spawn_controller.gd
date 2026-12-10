@@ -1,19 +1,25 @@
 extends SpawnController
 
-signal wave_finished(wave: int)
-
 func spawn_wave(wave: int) -> bool:
 	current_wave = wave
-	print(wave)
-	match wave:
-		0:
-			await wave_0()
-		_:
-			return false
+	%WaveLabel.text = "wave: %d" % wave
+	wave_started.emit(wave)
+	if !has_method(&"wave_%d" % wave):
+		return false
 
-	wave_finished.emit()
+	wave_started.emit(wave)
+	await call(&"wave_%d" % wave)
+	wave_finished.emit(wave)
 	return true
 
 func wave_0() -> void:
-	spawn(&"enemy", 1, 10, 1)
-	await spawn(&"enemy", 0, 10, 1)
+	# spawn(&"enemy", 1, 10, 1)
+	await spawn(&"fast_enemy", 0, 10, 1)
+
+func wave_1() -> void:
+	# spawn(&"enemy", 1, 10, 1)
+	await spawn(&"fast_enemy", 0, 5, 1)
+
+func wave_2() -> void:
+	# spawn(&"enemy", 1, 10, 1)
+	await spawn(&"fast_enemy", 0, 1, 1)

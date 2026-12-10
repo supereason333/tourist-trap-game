@@ -5,19 +5,22 @@
 [ext_resource type="Script" uid="uid://diinqudelm0di" path="res://scripts/maps/test/spawn_controller.gd" id="3_aqk2v"]
 [ext_resource type="Script" uid="uid://bok7r27je1q3m" path="res://scripts/map/movement_controller.gd" id="4_aqk2v"]
 
-[node name="World" type="Node2D" unique_id=2133522092 node_paths=PackedStringArray("path_tree_root")]
+[node name="World" type="Node2D" unique_id=2133522092 node_paths=PackedStringArray("path_tree_root", "spawn_controller", "movement_controller")]
 script = ExtResource("1_f3sb7")
 path_tree_root = NodePath("PathNode")
+spawn_controller = NodePath("SpawnController")
+movement_controller = NodePath("MovementController")
 
 [node name="PathNode" type="Node2D" parent="." unique_id=2039909187]
-position = Vector2(180, 136)
+position = Vector2(384, 200)
 script = ExtResource("2_fj7yv")
 global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
 [node name="PathNode" type="Node2D" parent="PathNode" unique_id=1365220796]
-position = Vector2(207, 197)
+position = Vector2(144, -16)
 script = ExtResource("2_fj7yv")
+global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
 [node name="PathNode" type="Node2D" parent="PathNode/PathNode" unique_id=1389932999]
@@ -25,52 +28,42 @@ position = Vector2(213, -36)
 script = ExtResource("2_fj7yv")
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode" unique_id=1160363203]
-position = Vector2(968, 39)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode" unique_id=730891629]
+position = Vector2(88, 55)
 script = ExtResource("2_fj7yv")
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode" unique_id=144161716]
-position = Vector2(96, 64)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode" unique_id=1587260952]
+position = Vector2(256, 152)
 script = ExtResource("2_fj7yv")
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=730891629]
-position = Vector2(-47, 287)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1705472634]
+position = Vector2(-121, 135)
 script = ExtResource("2_fj7yv")
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1587260952]
-position = Vector2(-112, 178)
-script = ExtResource("2_fj7yv")
-metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
-
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1705472634]
-position = Vector2(-377, -92)
-script = ExtResource("2_fj7yv")
-metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
-
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1029843565]
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1029843565]
 position = Vector2(-354, -91)
 script = ExtResource("2_fj7yv")
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=697450122]
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=697450122]
 position = Vector2(-315, 52)
 script = ExtResource("2_fj7yv")
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode2" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1821866256]
+[node name="PathNode2" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1821866256]
 position = Vector2(-217, 154)
 script = ExtResource("2_fj7yv")
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode2" unique_id=242408969]
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode2" unique_id=242408969]
 position = Vector2(-322, 52)
 script = ExtResource("2_fj7yv")
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode2/PathNode" unique_id=1136077106]
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode2/PathNode" unique_id=1136077106]
 position = Vector2(-244, -20)
 script = ExtResource("2_fj7yv")
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
@@ -84,5 +77,21 @@ script = ExtResource("4_aqk2v")
 spawn_node = NodePath("../Enemies")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1851702938]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1096604495]
+
+[node name="DataDisplay" type="VBoxContainer" parent="CanvasLayer" unique_id=315823328]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="WaveLabel" type="Label" parent="CanvasLayer/DataDisplay" unique_id=1692685680]
+unique_name_in_owner = true
+layout_mode = 2
+text = "wave: 0"
+
+[node name="LostRevenueLabel" type="Label" parent="CanvasLayer/DataDisplay" unique_id=1368575262]
+unique_name_in_owner = true
+layout_mode = 2
+text = "lost: $0.0"
 
 [connection signal="ready" from="SpawnController" to="SpawnController" method="next_wave"]

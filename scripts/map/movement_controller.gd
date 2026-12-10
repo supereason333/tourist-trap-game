@@ -1,9 +1,12 @@
 extends Node
 class_name MovementController
 
+signal all_enemies_dead
+
 @export var spawn_node:Node2D
 
 var world:GameWorld
+var alive := false
 
 func _ready() -> void:
 	if owner is GameWorld:
@@ -12,8 +15,15 @@ func _ready() -> void:
 		queue_free()
 
 func _physics_process(delta: float) -> void:
-	for enemy in spawn_node.get_children():
+	var children = spawn_node.get_children()
+	if children.is_empty():
+		if alive:
+			alive = false
+			all_enemies_dead.emit()
+		return
+	for enemy in children:
 		if enemy is Enemy:
+			alive = true
 			var to_next:Vector2 = enemy.target_pos - enemy.position
 			var travel:float = delta * enemy.speed
 			if to_next.length_squared() <= travel * travel:

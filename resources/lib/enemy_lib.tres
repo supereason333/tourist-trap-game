@@ -2,10 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://bjx7pxrtib1b0" path="res://scenes/enemies/enemy.tscn" id="1_ltqux"]
 [ext_resource type="Script" uid="uid://b53gkpm3pe1hk" path="res://scripts/enemy/enemy_lib.gd" id="1_lwkcf"]
+[ext_resource type="PackedScene" uid="uid://bjmr0lc154cfp" path="res://scenes/enemies/fast_enemy.tscn" id="2_wne7b"]
 
 [resource]
 script = ExtResource("1_lwkcf")
 lib = Dictionary[StringName, PackedScene]({
-&"enemy": ExtResource("1_ltqux")
+&"enemy": ExtResource("1_ltqux"),
+&"fast_enemy": ExtResource("2_wne7b")
 })
 metadata/_custom_type_script = "uid://b53gkpm3pe1hk"

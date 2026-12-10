@@ -2,6 +2,8 @@ extends Node2D
 class_name GameWorld
 
 @export var path_tree_root:PathNode
+@export var spawn_controller:SpawnController
+@export var movement_controller:MovementController
 
 var points_amount := 0
 var points:PackedVector2Array	# end is always index = 0
@@ -10,10 +12,16 @@ var starts:PackedInt32Array
 var start_pos:PackedVector2Array
 var start_move_dirs:PackedVector2Array
 
-var lost_revenue := 0.0
+var lost_revenue := 0.0:
+	set(value):
+		%LostRevenueLabel.text = "lost: $%s" % value
+		lost_revenue = value
 
 func _ready() -> void:
 	initialise_from_path_tree()
+
+	movement_controller.all_enemies_dead.connect(_all_enemies_dead)
+	spawn_controller.all_finished.connect(_all_finished)
 
 func initialise_from_path_tree() -> void:
 	points.clear()
@@ -59,3 +67,9 @@ func _draw() -> void:
 func get_next_point(cur: int) -> int:
 	if cur < 0 or cur >= points_amount: return -1
 	return connections[cur]
+
+func _all_enemies_dead() -> void:
+	spawn_controller.next_wave()
+
+func _all_finished() -> void:
+	print("All finished")
