@@ -7,6 +7,7 @@
 radius = 17.888544
 
 [node name="Enemy" type="Area2D" unique_id=289497280]
+collision_mask = 0
 script = ExtResource("1_rlqsf")
 speed = 300.0
 metadata/_custom_type_script = "uid://bjo2dwiioff6w"

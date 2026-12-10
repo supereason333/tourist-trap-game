@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 		if enemy is Enemy:
 			alive = true
 			var to_next:Vector2 = enemy.target_pos - enemy.position
-			var travel:float = delta * enemy.speed
+			var travel:float = delta * enemy.real_speed
 			if to_next.length_squared() <= travel * travel:
 				enemy.position = enemy.target_pos
 				enemy.target = world.get_next_point(enemy.target)

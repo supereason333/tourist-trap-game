@@ -1,0 +1,27 @@
+extends Area2D
+class_name Tower
+
+func _ready() -> void:
+	area_entered.connect(__on_area_entered)
+	area_exited.connect(__on_area_exited)
+
+func __on_area_entered(area: Area2D) -> void:
+	if area is Enemy:
+		_on_enemy_entered(area)
+
+func __on_area_exited(area: Area2D) -> void:
+	if area is Enemy:
+		_on_enemy_exited(area)
+
+
+func _on_wave_start(wave: int) -> void:
+	pass
+
+func _on_wave_end(wave: int) -> void:
+	pass
+
+func _on_enemy_entered(enemy: Enemy) -> void:
+	pass
+
+func _on_enemy_exited(enemy: Enemy) -> void:
+	pass

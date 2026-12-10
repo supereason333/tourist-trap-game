@@ -17,11 +17,12 @@ func _ready() -> void:
 	else:
 		queue_free()
 
-func spawn_wave(wave: int) -> bool:
+func spawn_wave(_wave: int) -> bool:
 	return false
 
 func next_wave():
 	await get_tree().process_frame
+	@warning_ignore("redundant_await")
 	if !await spawn_wave(current_wave + 1):
 		all_finished.emit()
 
@@ -44,5 +45,6 @@ func spawn_singular(id: StringName, start: int = 0) -> void:
 	enemy.target = world.get_next_point(world.starts[start])
 	enemy.move_dir = world.start_move_dirs[start]
 	enemy.target_pos = world.points[enemy.target]
+	enemy.real_speed = enemy.speed
 
 	spawn_node.add_child(enemy)

@@ -7,3 +7,4 @@ class_name Enemy
 var target: int = 0
 var target_pos: Vector2
 var move_dir: Vector2
+var real_speed:float = 0
