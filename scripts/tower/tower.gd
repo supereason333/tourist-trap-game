@@ -1,6 +1,8 @@
 extends Area2D
 class_name Tower
 
+var disabled := false
+
 func _ready() -> void:
 	area_entered.connect(__on_area_entered)
 	area_exited.connect(__on_area_exited)

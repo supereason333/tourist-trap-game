@@ -16,6 +16,7 @@ var lost_revenue := 0.0:
 	set(value):
 		%LostRevenueLabel.text = "lost: $%s" % value
 		lost_revenue = value
+var cash := 0.0
 
 func _ready() -> void:
 	initialise_from_path_tree()

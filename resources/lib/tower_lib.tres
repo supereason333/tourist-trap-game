@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TowerLib" format=3 uid="uid://bvhhqnfmkfkod"]
+
+[ext_resource type="Script" uid="uid://bp7kqfltow2om" path="res://scripts/tower/tower_lib_entry.gd" id="1_caemq"]
+[ext_resource type="Script" uid="uid://nnwm3nfdskul" path="res://scripts/tower/tower_lib.gd" id="1_lcrc7"]
+[ext_resource type="PackedScene" uid="uid://bmckkmdpowgof" path="res://scenes/towers/slow_tower.tscn" id="2_evraf"]
+
+[sub_resource type="Resource" id="Resource_0mx8r"]
+script = ExtResource("1_caemq")
+scene = ExtResource("2_evraf")
+metadata/_custom_type_script = "uid://bp7kqfltow2om"
+
+[resource]
+script = ExtResource("1_lcrc7")
+lib = Dictionary[StringName, ExtResource("1_caemq")]({
+&"slow_tower": SubResource("Resource_0mx8r")
+})
+metadata/_custom_type_script = "uid://nnwm3nfdskul"
