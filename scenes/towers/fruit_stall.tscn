@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dvtkx8r34v3ng"]
+
+[ext_resource type="Script" uid="uid://c8klxwo7f2tu6" path="res://scripts/towers/fruit_stall.gd" id="1_uhair"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5kelj"]
+radius = 144.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_bn4ea"]
+
+[node name="FruitStall" type="Area2D" unique_id=2061300039]
+collision_layer = 0
+script = ExtResource("1_uhair")
+metadata/_custom_type_script = "uid://cgbreypglvr40"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=239310161]
+shape = SubResource("CircleShape2D_5kelj")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1331266225]
+modulate = Color(1, 1, 1, 0.08235294)
+scale = Vector2(292.4859, 292.4859)
+mesh = SubResource("SphereMesh_bn4ea")
+
+[node name="Timer" type="Timer" parent="." unique_id=573030867]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timeout"]

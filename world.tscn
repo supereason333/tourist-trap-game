@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://diinqudelm0di" path="res://scripts/maps/test/spawn_controller.gd" id="3_aqk2v"]
 [ext_resource type="Script" uid="uid://bok7r27je1q3m" path="res://scripts/map/movement_controller.gd" id="4_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://bmckkmdpowgof" path="res://scenes/towers/slow_tower.tscn" id="5_036b0"]
+[ext_resource type="PackedScene" uid="uid://dvtkx8r34v3ng" path="res://scenes/towers/fruit_stall.tscn" id="6_dwbse"]
 
 [node name="World" type="Node2D" unique_id=2133522092 node_paths=PackedStringArray("path_tree_root", "spawn_controller", "movement_controller")]
 script = ExtResource("1_f3sb7")
@@ -79,6 +80,11 @@ spawn_node = NodePath("../Enemies")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1851702938]
 
+[node name="Towers" type="Node2D" parent="." unique_id=697326486]
+
+[node name="SlowTower" parent="Towers" unique_id=2061300039 instance=ExtResource("5_036b0")]
+position = Vector2(904, 504)
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1096604495]
 
 [node name="DataDisplay" type="VBoxContainer" parent="CanvasLayer" unique_id=315823328]
@@ -95,7 +101,7 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "lost: $0.0"
 
-[node name="SlowTower" parent="." unique_id=2061300039 instance=ExtResource("5_036b0")]
-position = Vector2(904, 504)
+[node name="FruitStall" parent="." unique_id=815605157 instance=ExtResource("6_dwbse")]
+position = Vector2(848, 512)
 
 [connection signal="ready" from="SpawnController" to="SpawnController" method="next_wave"]

@@ -12,17 +12,13 @@ var starts:PackedInt32Array
 var start_pos:PackedVector2Array
 var start_move_dirs:PackedVector2Array
 
-var lost_revenue := 0.0:
-	set(value):
-		%LostRevenueLabel.text = "lost: $%s" % value
-		lost_revenue = value
-var cash := 0.0
-
 func _ready() -> void:
 	initialise_from_path_tree()
 
 	movement_controller.all_enemies_dead.connect(_all_enemies_dead)
 	spawn_controller.all_finished.connect(_all_finished)
+
+	Global.lost_revenue_changed.connect(_lost_revenue_changed)
 
 func initialise_from_path_tree() -> void:
 	points.clear()
@@ -74,3 +70,6 @@ func _all_enemies_dead() -> void:
 
 func _all_finished() -> void:
 	print("All finished")
+
+func _lost_revenue_changed(value: float) -> void:
+	%LostRevenueLabel.text = "lost: $%s" % value

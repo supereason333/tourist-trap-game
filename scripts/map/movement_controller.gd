@@ -31,7 +31,7 @@ func _physics_process(delta: float) -> void:
 				enemy.target = world.get_next_point(enemy.target)
 				if enemy.target == -1:	# reached end
 					enemy.queue_free()
-					world.lost_revenue += enemy.cash
+					Global.lost_revenue += enemy.cash
 					continue
 				enemy.target_pos = world.points[enemy.target]
 				enemy.move_dir = (enemy.target_pos - enemy.position).normalized()

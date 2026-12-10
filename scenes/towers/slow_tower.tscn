@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://0260whh78h1e" path="res://scripts/towers/slow_tower.gd" id="1_5kelj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5kelj"]
-radius = 144.0
+radius = 96.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_bn4ea"]
 
@@ -17,5 +17,5 @@ shape = SubResource("CircleShape2D_5kelj")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1331266225]
 modulate = Color(1, 1, 1, 0.08235294)
-scale = Vector2(292.4859, 292.4859)
+scale = Vector2(192.21774, 192.21774)
 mesh = SubResource("SphereMesh_bn4ea")
