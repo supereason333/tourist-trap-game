@@ -4,11 +4,16 @@ class_name TowerMngr
 @onready var tower_previewer:Node2D = $TowerPreviewer
 @onready var placement_markers:CanvasGroup = %MapPlacementMarker
 @onready var tower_previewer_area:Area2D = $TowerPreviewer/Area2D
+@onready var tower_selecter:Area2D = $TowerSelecter
 
 var can_place := false
 var previewing_tower := false
 var preview_tower:StringName
 var preview_display_tower:Node2D
+
+func _ready() -> void:
+	tower_selecter.area_entered.connect(_selecter_area_entered)
+	tower_selecter.area_exited.connect(_selecter_area_exited)
 
 func preview_placed_tower(tower: StringName) -> void:
 	if !Global.tower_lib.lib.has(tower): return
@@ -58,6 +63,8 @@ func remove_tower(tower: Tower) -> void:
 			child.queue_free()
 
 func _physics_process(_delta: float) -> void:
+	tower_selecter.position = get_local_mouse_position()
+
 	if previewing_tower:
 		if Input.is_action_just_pressed("ui_cancel"):
 			cancel_preview()
@@ -71,10 +78,29 @@ func _physics_process(_delta: float) -> void:
 		tower_previewer.position = get_local_mouse_position()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if !previewing_tower: return
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			if try_place_tower(preview_tower, tower_previewer.position):
-				cancel_preview()
+
+			if previewing_tower:
+				if try_place_tower(preview_tower, tower_previewer.position):
+					cancel_preview()
+				else:
+					pass
 			else:
-				pass
+				var overlapping = tower_selecter.get_overlapping_areas()
+				var tower:Tower
+				for area in overlapping:
+					if area is Tower:
+						tower = area
+						break
+				if tower:
+					print(tower)
+					# do select tower ui and stuff for upgrading
+
+func _selecter_area_entered(area:Area2D) -> void:
+	if area is Tower:
+		area.tower_hover_preview.show()
+
+func _selecter_area_exited(area:Area2D) -> void:
+	if area is Tower:
+		area.tower_hover_preview.hide()

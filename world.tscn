@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://dum4vg28p767o" path="res://icon.svg" id="7_pkg7o"]
 [ext_resource type="Script" uid="uid://bbljtq8df67x7" path="res://top_left_disp.gd" id="8_ioo17"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ioo17"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_gbfbk"]
 radius = 20.0
 
@@ -195,6 +197,13 @@ spawn_node = NodePath("../Enemies")
 unique_name_in_owner = true
 script = ExtResource("5_gbfbk")
 
+[node name="TowerSelecter" type="Area2D" parent="Towers" unique_id=830846282]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Towers/TowerSelecter" unique_id=389053708]
+shape = SubResource("CircleShape2D_ioo17")
+
 [node name="TowerPreviewer" type="Node2D" parent="Towers" unique_id=674874382]
 visible = false
 
@@ -318,7 +327,5 @@ text = "awdawdawd"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1990333699]
 offset = Vector2(960, 540)
-
-[node name="TowerSelecter" type="Area2D" parent="." unique_id=830846282]
 
 [connection signal="ready" from="SpawnController" to="SpawnController" method="next_wave"]

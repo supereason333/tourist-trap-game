@@ -12,12 +12,13 @@ radius = 96.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_bn4ea"]
 
-[node name="SlowTower" type="Area2D" unique_id=1524649145 node_paths=PackedStringArray("tower_blocker_display", "tower_vision")]
+[node name="SlowTower" type="Area2D" unique_id=1524649145 node_paths=PackedStringArray("tower_blocker_display", "tower_vision", "tower_hover_preview")]
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_5kelj")
 tower_blocker_display = NodePath("TowerBlockerDisp")
 tower_vision = NodePath("Vision")
+tower_hover_preview = NodePath("HoverPreview")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1480755901]
 shape = SubResource("CircleShape2D_kaci7")
@@ -44,3 +45,5 @@ mesh = ExtResource("3_kaci7")
 modulate = Color(0, 0, 1, 1)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_2idik")
+
+[node name="HoverPreview" type="Node2D" parent="." unique_id=210901628]

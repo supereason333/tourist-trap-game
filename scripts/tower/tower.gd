@@ -3,12 +3,14 @@ class_name Tower
 
 @export var tower_blocker_display:Node2D
 @export var tower_vision:Area2D
+@export var tower_hover_preview:Node2D
 
 var disabled := true
 
 func _ready() -> void:
 	tower_vision.area_entered.connect(__on_area_entered)
 	tower_vision.area_exited.connect(__on_area_exited)
+	tower_hover_preview.hide()
 
 func __on_area_entered(area: Area2D) -> void:
 	if area is Enemy:
