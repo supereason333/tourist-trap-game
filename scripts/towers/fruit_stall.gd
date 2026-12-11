@@ -13,7 +13,7 @@ func _on_enemy_exited(_enemy: Enemy) -> void:
 	pass
 
 func _on_timeout() -> void:
-	var overlapping := get_overlapping_areas()
+	var overlapping := tower_vision.get_overlapping_areas()
 	for enemy in overlapping:
 		if enemy is Enemy:
 			if enemy.cash <= cost:

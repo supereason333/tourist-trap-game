@@ -2,12 +2,13 @@ extends Area2D
 class_name Tower
 
 @export var tower_blocker_display:Node2D
+@export var tower_vision:Area2D
 
 var disabled := true
 
 func _ready() -> void:
-	area_entered.connect(__on_area_entered)
-	area_exited.connect(__on_area_exited)
+	tower_vision.area_entered.connect(__on_area_entered)
+	tower_vision.area_exited.connect(__on_area_exited)
 
 func __on_area_entered(area: Area2D) -> void:
 	if area is Enemy:

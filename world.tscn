@@ -319,4 +319,6 @@ text = "awdawdawd"
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1990333699]
 offset = Vector2(960, 540)
 
+[node name="TowerSelecter" type="Area2D" parent="." unique_id=830846282]
+
 [connection signal="ready" from="SpawnController" to="SpawnController" method="next_wave"]

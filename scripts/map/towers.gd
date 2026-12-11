@@ -63,10 +63,10 @@ func _physics_process(_delta: float) -> void:
 			cancel_preview()
 			return
 		if !tower_previewer_area.get_overlapping_areas().is_empty():
-			can_place = true
+			can_place = false
 			tower_previewer.modulate = Color.RED
 		else:
-			can_place = false
+			can_place = true
 			tower_previewer.modulate = Color.WHITE
 		tower_previewer.position = get_local_mouse_position()
 
