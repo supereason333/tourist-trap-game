@@ -1,15 +1,19 @@
 [gd_scene format=3 uid="uid://bmckkmdpowgof"]
 
 [ext_resource type="Script" uid="uid://0260whh78h1e" path="res://scripts/towers/slow_tower.gd" id="1_5kelj"]
+[ext_resource type="PackedScene" uid="uid://c7t8xyr1skum0" path="res://scenes/towers/tower_blocker.tscn" id="2_bn4ea"]
+[ext_resource type="SphereMesh" uid="uid://bg4kemn1gxvsf" path="res://resources/round_mesh.tres" id="3_kaci7"]
+[ext_resource type="Texture2D" uid="uid://dum4vg28p767o" path="res://icon.svg" id="4_2idik"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5kelj"]
 radius = 96.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_bn4ea"]
 
-[node name="SlowTower" type="Area2D" unique_id=2061300039]
+[node name="SlowTower" type="Area2D" unique_id=2061300039 node_paths=PackedStringArray("tower_blocker_display")]
 collision_layer = 0
 script = ExtResource("1_5kelj")
+tower_blocker_display = NodePath("TowerBlockerDisp")
 metadata/_custom_type_script = "uid://cgbreypglvr40"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=239310161]
@@ -19,3 +23,17 @@ shape = SubResource("CircleShape2D_5kelj")
 modulate = Color(1, 1, 1, 0.08235294)
 scale = Vector2(192.21774, 192.21774)
 mesh = SubResource("SphereMesh_bn4ea")
+
+[node name="TowerBlocker" parent="." unique_id=42751670 instance=ExtResource("2_bn4ea")]
+
+[node name="TowerBlockerDisp" type="MeshInstance2D" parent="." unique_id=781747242]
+visible = false
+modulate = Color(1, 0, 0, 1)
+z_index = -2
+scale = Vector2(20, 20)
+mesh = ExtResource("3_kaci7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2113102858]
+modulate = Color(0, 0, 1, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_2idik")

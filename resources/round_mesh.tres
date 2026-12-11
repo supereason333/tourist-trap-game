@@ -1,0 +1,6 @@
+[gd_resource type="SphereMesh" format=3 uid="uid://bg4kemn1gxvsf"]
+
+[resource]
+radius = 1.0
+height = 2.0
+radial_segments = 4

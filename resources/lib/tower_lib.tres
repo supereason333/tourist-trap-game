@@ -2,16 +2,31 @@
 
 [ext_resource type="Script" uid="uid://bp7kqfltow2om" path="res://scripts/tower/tower_lib_entry.gd" id="1_caemq"]
 [ext_resource type="Script" uid="uid://nnwm3nfdskul" path="res://scripts/tower/tower_lib.gd" id="1_lcrc7"]
+[ext_resource type="PackedScene" uid="uid://cqa6ywaneufxe" path="res://scenes/towers/slow_tower_display.tscn" id="2_6u08e"]
 [ext_resource type="PackedScene" uid="uid://bmckkmdpowgof" path="res://scenes/towers/slow_tower.tscn" id="2_evraf"]
+[ext_resource type="Texture2D" uid="uid://dum4vg28p767o" path="res://icon.svg" id="3_0mx8r"]
+[ext_resource type="PackedScene" uid="uid://dvtkx8r34v3ng" path="res://scenes/towers/fruit_stall.tscn" id="4_c4iwv"]
+[ext_resource type="PackedScene" uid="uid://c12ww7x46v5e3" path="res://scenes/towers/fruit_stall_display.tscn" id="5_rt4mw"]
+[ext_resource type="Texture2D" uid="uid://due31id7nx3ch" path="res://assets/map.png" id="5_ytn8b"]
 
 [sub_resource type="Resource" id="Resource_0mx8r"]
 script = ExtResource("1_caemq")
 scene = ExtResource("2_evraf")
+preview_scene = ExtResource("2_6u08e")
+texture = ExtResource("3_0mx8r")
+metadata/_custom_type_script = "uid://bp7kqfltow2om"
+
+[sub_resource type="Resource" id="Resource_6u08e"]
+script = ExtResource("1_caemq")
+scene = ExtResource("4_c4iwv")
+preview_scene = ExtResource("5_rt4mw")
+texture = ExtResource("5_ytn8b")
 metadata/_custom_type_script = "uid://bp7kqfltow2om"
 
 [resource]
 script = ExtResource("1_lcrc7")
 lib = Dictionary[StringName, ExtResource("1_caemq")]({
+&"fruit_stall": SubResource("Resource_6u08e"),
 &"slow_tower": SubResource("Resource_0mx8r")
 })
 metadata/_custom_type_script = "uid://nnwm3nfdskul"

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cqa6ywaneufxe"]
+
+[ext_resource type="Texture2D" uid="uid://dum4vg28p767o" path="res://icon.svg" id="1_riu71"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_riu71"]
+
+[node name="SlowTowerDisplay" type="Node2D" unique_id=1879613329]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=61387293]
+modulate = Color(0, 0, 1, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_riu71")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1273093364]
+modulate = Color(1, 1, 1, 0.08235294)
+scale = Vector2(192.21774, 192.21774)
+mesh = SubResource("SphereMesh_riu71")

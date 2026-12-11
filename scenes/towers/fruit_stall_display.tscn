@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c12ww7x46v5e3"]
+
+[ext_resource type="Texture2D" uid="uid://dum4vg28p767o" path="res://icon.svg" id="1_hw7ys"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_hw7ys"]
+
+[node name="FruitStallDisplay" type="Node2D" unique_id=1828698040]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1007644695]
+modulate = Color(0, 1, 0, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_hw7ys")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1359483221]
+modulate = Color(1, 1, 1, 0.08235294)
+position = Vector2(0, 2.291414e-05)
+scale = Vector2(288.32657, 288.32657)
+mesh = SubResource("SphereMesh_hw7ys")

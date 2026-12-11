@@ -4,8 +4,19 @@
 [ext_resource type="Script" uid="uid://bt2sgpokxbx6w" path="res://scripts/map/path_node.gd" id="2_fj7yv"]
 [ext_resource type="Script" uid="uid://diinqudelm0di" path="res://scripts/maps/test/spawn_controller.gd" id="3_aqk2v"]
 [ext_resource type="Script" uid="uid://bok7r27je1q3m" path="res://scripts/map/movement_controller.gd" id="4_aqk2v"]
-[ext_resource type="PackedScene" uid="uid://bmckkmdpowgof" path="res://scenes/towers/slow_tower.tscn" id="5_036b0"]
-[ext_resource type="PackedScene" uid="uid://dvtkx8r34v3ng" path="res://scenes/towers/fruit_stall.tscn" id="6_dwbse"]
+[ext_resource type="Texture2D" uid="uid://due31id7nx3ch" path="res://assets/map.png" id="5_036b0"]
+[ext_resource type="Script" uid="uid://c3lle6857u158" path="res://scripts/map/towers.gd" id="5_gbfbk"]
+[ext_resource type="Script" uid="uid://c3dlukmrfljfi" path="res://scripts/map/tower_select.gd" id="6_dwbse"]
+[ext_resource type="Texture2D" uid="uid://dum4vg28p767o" path="res://icon.svg" id="7_pkg7o"]
+[ext_resource type="Script" uid="uid://bbljtq8df67x7" path="res://top_left_disp.gd" id="8_ioo17"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gbfbk"]
+radius = 20.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_gbfbk"]
+radius = 1.0
+height = 2.0
+radial_segments = 4
 
 [node name="World" type="Node2D" unique_id=2133522092 node_paths=PackedStringArray("path_tree_root", "spawn_controller", "movement_controller")]
 script = ExtResource("1_f3sb7")
@@ -14,60 +25,160 @@ spawn_controller = NodePath("SpawnController")
 movement_controller = NodePath("MovementController")
 
 [node name="PathNode" type="Node2D" parent="." unique_id=2039909187]
-position = Vector2(384, 200)
+position = Vector2(968, 699)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+metadata/_edit_lock_ = true
+
+[node name="PathNode" type="Node2D" parent="PathNode" unique_id=799347872]
+position = Vector2(3, 81)
 script = ExtResource("2_fj7yv")
 global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode" unique_id=1365220796]
-position = Vector2(144, -16)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode" unique_id=1806361179]
+position = Vector2(190, 5)
 script = ExtResource("2_fj7yv")
 global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode" unique_id=1389932999]
-position = Vector2(213, -36)
+[node name="PathNode2" type="Node2D" parent="PathNode/PathNode/PathNode" unique_id=1068623223]
+position = Vector2(-17, -96)
 script = ExtResource("2_fj7yv")
+global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode" unique_id=730891629]
-position = Vector2(88, 55)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2" unique_id=1931549283]
+position = Vector2(-27, -239)
 script = ExtResource("2_fj7yv")
+global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode" unique_id=1587260952]
-position = Vector2(256, 152)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode" unique_id=459042613]
+position = Vector2(-18, -161)
 script = ExtResource("2_fj7yv")
+global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1705472634]
-position = Vector2(-121, 135)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode" unique_id=17149504]
+position = Vector2(4, -119)
 script = ExtResource("2_fj7yv")
+global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1029843565]
-position = Vector2(-354, -91)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode" unique_id=555492823]
+position = Vector2(-38, -154)
 script = ExtResource("2_fj7yv")
+global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=697450122]
-position = Vector2(-315, 52)
+[node name="PathNode2" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode" unique_id=936381756]
+position = Vector2(334, 9)
 script = ExtResource("2_fj7yv")
+global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode2" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1821866256]
-position = Vector2(-217, 154)
+[node name="PathNode2" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode2" unique_id=1622152563]
+position = Vector2(21, 117)
 script = ExtResource("2_fj7yv")
+global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode2" unique_id=242408969]
-position = Vector2(-322, 52)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode2/PathNode2" unique_id=1836548357]
+position = Vector2(16, 283)
 script = ExtResource("2_fj7yv")
+global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode2/PathNode" unique_id=1136077106]
-position = Vector2(-244, -20)
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode2/PathNode2/PathNode" unique_id=758767746]
+position = Vector2(3, 72)
 script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode2/PathNode2/PathNode/PathNode" unique_id=56654073]
+position = Vector2(30, 213)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode2/PathNode2/PathNode/PathNode/PathNode" unique_id=674810196]
+position = Vector2(0, 90)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode2" type="Node2D" parent="PathNode/PathNode" unique_id=840134215]
+position = Vector2(-103, -10)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2" unique_id=709309350]
+position = Vector2(-55, -42)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode" unique_id=1303201263]
+position = Vector2(-22, -94)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode" unique_id=1745779042]
+position = Vector2(-9, -110)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode" unique_id=33752990]
+position = Vector2(-9, -264)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode" unique_id=1864606681]
+position = Vector2(-3, -112)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1101530349]
+position = Vector2(-25, -135)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode2" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode" unique_id=1707225458]
+position = Vector2(-76, -29)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode2" unique_id=1843547897]
+position = Vector2(-66, -1)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode2/PathNode" unique_id=401810983]
+position = Vector2(-119, 10)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode" unique_id=368771614]
+position = Vector2(-47, 15)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode" unique_id=764390345]
+position = Vector2(-200, 18)
+script = ExtResource("2_fj7yv")
+global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
 [node name="SpawnController" type="Node" parent="." unique_id=1428373663 node_paths=PackedStringArray("spawn_node")]
@@ -81,27 +192,131 @@ spawn_node = NodePath("../Enemies")
 [node name="Enemies" type="Node2D" parent="." unique_id=1851702938]
 
 [node name="Towers" type="Node2D" parent="." unique_id=697326486]
+unique_name_in_owner = true
+script = ExtResource("5_gbfbk")
 
-[node name="SlowTower" parent="Towers" unique_id=2061300039 instance=ExtResource("5_036b0")]
-position = Vector2(904, 504)
+[node name="TowerPreviewer" type="Node2D" parent="Towers" unique_id=674874382]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Towers/TowerPreviewer" unique_id=1610736127]
+visible = false
+texture = ExtResource("7_pkg7o")
+
+[node name="Area2D" type="Area2D" parent="Towers/TowerPreviewer" unique_id=1426295413]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Towers/TowerPreviewer/Area2D" unique_id=2054676414]
+shape = SubResource("CircleShape2D_gbfbk")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Towers/TowerPreviewer" unique_id=1443574659]
+modulate = Color(1, 0, 0, 0.5686275)
+scale = Vector2(20, 20)
+mesh = SubResource("SphereMesh_gbfbk")
+
+[node name="PathArea" type="Area2D" parent="." unique_id=779529957]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathArea" unique_id=816629598]
+
+[node name="MapPlacementMarker" type="CanvasGroup" parent="." unique_id=747751804]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 0, 0, 0.7019608)
+z_index = -2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=636201085]
+modulate = Color(1, 1, 1, 0.18431373)
+z_index = -5
+clip_contents = true
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("5_036b0")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_lock_ = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1096604495]
 
-[node name="DataDisplay" type="VBoxContainer" parent="CanvasLayer" unique_id=315823328]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=470792717]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="UI" type="Control" parent="CanvasLayer/MarginContainer" unique_id=139606973]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="VBoxContainer" parent="CanvasLayer/MarginContainer/UI" unique_id=783310878]
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("8_ioo17")
 
-[node name="WaveLabel" type="Label" parent="CanvasLayer/DataDisplay" unique_id=1692685680]
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/MarginContainer/UI/TopLeft" unique_id=494017207]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+show_percentage = false
+
+[node name="LostRevenueLabel" type="Label" parent="CanvasLayer/MarginContainer/UI/TopLeft" unique_id=1368575262]
+unique_name_in_owner = true
+layout_mode = 2
+text = "lost: $0.0 / $0.0"
+
+[node name="CashLabel" type="Label" parent="CanvasLayer/MarginContainer/UI/TopLeft" unique_id=217572032]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cash: $0.0"
+
+[node name="TopCenter" type="VBoxContainer" parent="CanvasLayer/MarginContainer/UI" unique_id=26216769]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -29.0
+offset_right = 29.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="WaveLabel" type="Label" parent="CanvasLayer/MarginContainer/UI/TopCenter" unique_id=1692685680]
 unique_name_in_owner = true
 layout_mode = 2
 text = "wave: 0"
+horizontal_alignment = 1
 
-[node name="LostRevenueLabel" type="Label" parent="CanvasLayer/DataDisplay" unique_id=1368575262]
-unique_name_in_owner = true
+[node name="NextWaveBtn" type="Button" parent="CanvasLayer/MarginContainer/UI/TopCenter" unique_id=218709151]
 layout_mode = 2
-text = "lost: $0.0"
+text = "Next wave"
 
-[node name="FruitStall" parent="." unique_id=815605157 instance=ExtResource("6_dwbse")]
-position = Vector2(848, 512)
+[node name="TowerSelect" type="GridContainer" parent="CanvasLayer/MarginContainer/UI" unique_id=1013088361]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+columns = 3
+script = ExtResource("6_dwbse")
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/MarginContainer/UI/TowerSelect" unique_id=418332003]
+layout_mode = 2
+texture = ExtResource("7_pkg7o")
+expand_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/MarginContainer/UI/TowerSelect" unique_id=318515515]
+layout_mode = 2
+text = "awdawdawd"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1990333699]
+offset = Vector2(960, 540)
 
 [connection signal="ready" from="SpawnController" to="SpawnController" method="next_wave"]

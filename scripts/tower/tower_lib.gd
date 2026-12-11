@@ -11,3 +11,9 @@ func get_tower(id:StringName) -> Tower:
 	tower.set_physics_process(false)
 	tower.disabled = true
 	return tower
+
+func get_tower_preview(id:StringName) -> Tower:
+	var t: TowerLibMaster = lib.get(id)
+	if !t: return null
+	var preview:Node2D = t.preview_scene.instantiate()
+	return preview

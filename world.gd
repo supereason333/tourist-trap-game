@@ -1,6 +1,8 @@
 extends Node2D
 class_name GameWorld
 
+const PATH_UNPLACABLE_RADIUS := 20
+
 @export var path_tree_root:PathNode
 @export var spawn_controller:SpawnController
 @export var movement_controller:MovementController
@@ -35,6 +37,62 @@ func initialise_from_path_tree() -> void:
 		start_pos.append(start)
 		var next := points[get_next_point(i)]
 		start_move_dirs.append((next - start).normalized())
+
+	var path_area:Area2D = $PathArea
+	var circle_shape := CircleShape2D.new()
+	circle_shape.radius = PATH_UNPLACABLE_RADIUS
+
+	var placement_markers:Node2D = $MapPlacementMarker
+
+	var round_mesh := SphereMesh.new()
+	round_mesh.radius = 1
+	round_mesh.height = 2
+	round_mesh.radial_segments = 4
+	round_mesh.rings = 8
+
+	var square_mesh := QuadMesh.new()
+
+	for p in points.size():
+		var point := points[p]
+
+		var round_collision := CollisionShape2D.new()
+		round_collision.shape = circle_shape
+		round_collision.position = point
+		path_area.add_child(round_collision)
+
+		var round_instance := MeshInstance2D.new()
+		round_instance.mesh = round_mesh
+		round_instance.scale = Vector2.ONE * PATH_UNPLACABLE_RADIUS
+		round_instance.position = point
+		placement_markers.add_child(round_instance)
+
+		if connections[p] == -1: continue
+		var next := points[connections[p]]
+
+		var dist := point.distance_to(next)
+		var angle := point.angle_to_point(next)
+		var mid:Vector2 = (point + next) / 2
+
+		var path_collision := CollisionShape2D.new()
+		var rect_shape := RectangleShape2D.new()
+		rect_shape.size = Vector2(
+			dist,
+			PATH_UNPLACABLE_RADIUS * 2
+		)
+		path_collision.shape = rect_shape
+		path_collision.rotation = angle
+		path_collision.position = mid
+		path_area.add_child(path_collision)
+
+		var square_instance := MeshInstance2D.new()
+		square_instance.mesh = square_mesh
+		square_instance.scale = Vector2(
+			dist,
+			PATH_UNPLACABLE_RADIUS * 2
+		)
+		square_instance.rotation = angle
+		square_instance.position = mid
+		placement_markers.add_child(square_instance)
 
 
 # recursive function to map nodes onto graph

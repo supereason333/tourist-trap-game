@@ -1,7 +1,9 @@
 extends Area2D
 class_name Tower
 
-var disabled := false
+@export var tower_blocker_display:Node2D
+
+var disabled := true
 
 func _ready() -> void:
 	area_entered.connect(__on_area_entered)
