@@ -6,4 +6,6 @@ class_name EnemyLib
 func get_new(id: StringName) -> Enemy:
 	var packed: PackedScene = lib.get(id)
 	if !packed: return null
-	return packed.instantiate()
+	var enemy:Enemy = packed.instantiate()
+	enemy.cash = enemy.start_cash
+	return enemy

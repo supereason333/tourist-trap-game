@@ -8,6 +8,7 @@ radius = 17.888544
 
 [node name="Enemy" type="Area2D" unique_id=289497280]
 script = ExtResource("1_8e3ao")
+start_cash = 5.0
 metadata/_custom_type_script = "uid://bjo2dwiioff6w"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=44070769]

@@ -6,6 +6,7 @@ class_name Tower
 @export var tower_hover_preview:Node2D
 
 var disabled := true
+var total_charged := 0.0
 
 func _ready() -> void:
 	tower_vision.area_entered.connect(__on_area_entered)

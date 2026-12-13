@@ -6,10 +6,16 @@ class_name TowerMngr
 @onready var tower_previewer_area:Area2D = $TowerPreviewer/Area2D
 @onready var tower_selecter:Area2D = $TowerSelecter
 
+@onready var hover_disp:PanelContainer = $TowerSelecter/EnemyHoverDisp
+@onready var hover_disp_label:Label = $TowerSelecter/EnemyHoverDisp/VBox/Label
+@onready var hover_disp_progress:ProgressBar = $TowerSelecter/EnemyHoverDisp/VBox/ProgressBar
+
 var can_place := false
 var previewing_tower := false
 var preview_tower:StringName
 var preview_display_tower:Node2D
+
+var hover_enemy:Enemy
 
 func _ready() -> void:
 	tower_selecter.area_entered.connect(_selecter_area_entered)
@@ -97,10 +103,30 @@ func _unhandled_input(event: InputEvent) -> void:
 					print(tower)
 					# do select tower ui and stuff for upgrading
 
+func _process(_delta: float) -> void:
+	if hover_enemy:
+		if !is_instance_valid(hover_enemy):
+			hover_enemy = null
+			return
+		hover_disp_label.text = "$%s / $%s" % [hover_enemy.cash, hover_enemy.start_cash]
+		hover_disp_progress.value = hover_enemy.cash
+		hover_disp_progress.max_value = hover_enemy.start_cash
+
+
 func _selecter_area_entered(area:Area2D) -> void:
 	if area is Tower:
 		area.tower_hover_preview.show()
+	elif area is Enemy:
+		hover_disp.show()
+		hover_enemy = area
 
 func _selecter_area_exited(area:Area2D) -> void:
 	if area is Tower:
 		area.tower_hover_preview.hide()
+	elif area is Enemy:
+		for enemy in tower_selecter.get_overlapping_areas():
+			if enemy is Enemy:
+				hover_enemy = enemy
+				return
+		hover_disp.hide()
+		hover_enemy = null

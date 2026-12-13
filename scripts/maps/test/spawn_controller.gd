@@ -13,10 +13,11 @@ func spawn_wave(wave: int) -> bool:
 	return true
 
 func wave_0() -> void:
-	Global.cash += 120
-
 	# spawn(&"enemy", 1, 10, 1)
-	await spawn(&"fast_enemy", 0, 10, 1)
+	spawn(&"enemy", 0, 2, 1)
+	spawn(&"enemy", 1, 1, 1)
+	spawn(&"enemy", 2, 1, 1)
+	await spawn(&"enemy", 3, 2, 1)
 
 func wave_1() -> void:
 	# spawn(&"enemy", 1, 10, 1)

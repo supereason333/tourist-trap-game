@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b2ssn3ygyblsi"]
+
+[ext_resource type="SphereMesh" uid="uid://bg4kemn1gxvsf" path="res://resources/round_mesh.tres" id="1_hyl7p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kuas2"]
+radius = 60.0
+
+[node name="PlacementBlocker" type="Area2D" unique_id=234804661]
+visible = false
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1814695646]
+shape = SubResource("CircleShape2D_kuas2")
+
+[node name="TowerBlockerDisp" type="MeshInstance2D" parent="." unique_id=381636795]
+modulate = Color(1, 0, 0, 1)
+z_index = -2
+scale = Vector2(60, 60)
+mesh = ExtResource("1_hyl7p")

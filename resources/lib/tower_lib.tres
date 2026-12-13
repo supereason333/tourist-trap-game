@@ -9,18 +9,20 @@
 [ext_resource type="PackedScene" uid="uid://c12ww7x46v5e3" path="res://scenes/towers/fruit_stall_display.tscn" id="5_rt4mw"]
 [ext_resource type="Texture2D" uid="uid://due31id7nx3ch" path="res://assets/map.png" id="5_ytn8b"]
 
-[sub_resource type="Resource" id="Resource_0mx8r"]
-script = ExtResource("1_caemq")
-scene = ExtResource("2_evraf")
-preview_scene = ExtResource("2_6u08e")
-texture = ExtResource("3_0mx8r")
-metadata/_custom_type_script = "uid://bp7kqfltow2om"
-
 [sub_resource type="Resource" id="Resource_6u08e"]
 script = ExtResource("1_caemq")
 scene = ExtResource("4_c4iwv")
 preview_scene = ExtResource("5_rt4mw")
+start_cost = 70.0
 texture = ExtResource("5_ytn8b")
+metadata/_custom_type_script = "uid://bp7kqfltow2om"
+
+[sub_resource type="Resource" id="Resource_0mx8r"]
+script = ExtResource("1_caemq")
+scene = ExtResource("2_evraf")
+preview_scene = ExtResource("2_6u08e")
+start_cost = 120.0
+texture = ExtResource("3_0mx8r")
 metadata/_custom_type_script = "uid://bp7kqfltow2om"
 
 [resource]

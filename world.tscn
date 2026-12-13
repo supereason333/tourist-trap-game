@@ -12,6 +12,20 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ioo17"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ic0uy"]
+bg_color = Color(0.20691353, 0.20691356, 0.20691344, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.20691353, 0.20691356, 0.20691344, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ioo17"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wse8f"]
+bg_color = Color(0, 1, 0, 1)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_gbfbk"]
 radius = 20.0
 
@@ -19,6 +33,20 @@ radius = 20.0
 radius = 1.0
 height = 2.0
 radial_segments = 4
+
+[sub_resource type="Gradient" id="Gradient_ioo17"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.75, 1)
+colors = PackedColorArray(1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wse8f"]
+gradient = SubResource("Gradient_ioo17")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
 
 [node name="World" type="Node2D" unique_id=2133522092 node_paths=PackedStringArray("path_tree_root", "spawn_controller", "movement_controller")]
 script = ExtResource("1_f3sb7")
@@ -199,10 +227,32 @@ script = ExtResource("5_gbfbk")
 
 [node name="TowerSelecter" type="Area2D" parent="Towers" unique_id=830846282]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Towers/TowerSelecter" unique_id=389053708]
 shape = SubResource("CircleShape2D_ioo17")
+
+[node name="EnemyHoverDisp" type="PanelContainer" parent="Towers/TowerSelecter" unique_id=582479832]
+visible = false
+offset_left = 37.0
+offset_right = 147.0
+offset_bottom = 47.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ic0uy")
+
+[node name="VBox" type="VBoxContainer" parent="Towers/TowerSelecter/EnemyHoverDisp" unique_id=1646933254]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Towers/TowerSelecter/EnemyHoverDisp/VBox" unique_id=1265255810]
+custom_minimum_size = Vector2(100, 10)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ioo17")
+theme_override_styles/fill = SubResource("StyleBoxFlat_wse8f")
+value = 30.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="Towers/TowerSelecter/EnemyHoverDisp/VBox" unique_id=490314322]
+layout_mode = 2
+text = "$0 / $0"
 
 [node name="TowerPreviewer" type="Node2D" parent="Towers" unique_id=674874382]
 visible = false
@@ -226,8 +276,6 @@ mesh = SubResource("SphereMesh_gbfbk")
 [node name="PathArea" type="Area2D" parent="." unique_id=779529957]
 collision_layer = 2
 collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PathArea" unique_id=816629598]
 
 [node name="MapPlacementMarker" type="CanvasGroup" parent="." unique_id=747751804]
 unique_name_in_owner = true
@@ -301,9 +349,10 @@ layout_mode = 2
 text = "wave: 0"
 horizontal_alignment = 1
 
-[node name="NextWaveBtn" type="Button" parent="CanvasLayer/MarginContainer/UI/TopCenter" unique_id=218709151]
+[node name="WaveInfoLabel" type="Label" parent="CanvasLayer/MarginContainer/UI/TopCenter" unique_id=1788590005]
+unique_name_in_owner = true
 layout_mode = 2
-text = "Next wave"
+size_flags_horizontal = 4
 
 [node name="TowerSelect" type="GridContainer" parent="CanvasLayer/MarginContainer/UI" unique_id=1013088361]
 layout_mode = 1
@@ -328,4 +377,7 @@ text = "awdawdawd"
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1990333699]
 offset = Vector2(960, 540)
 
-[connection signal="ready" from="SpawnController" to="SpawnController" method="next_wave"]
+[node name="Circle" type="Sprite2D" parent="." unique_id=587094032]
+visible = false
+position = Vector2(973, 711)
+texture = SubResource("GradientTexture2D_wse8f")

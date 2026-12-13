@@ -7,6 +7,8 @@ const PATH_UNPLACABLE_RADIUS := 20
 @export var spawn_controller:SpawnController
 @export var movement_controller:MovementController
 
+@onready var wave_info_label:Label = %WaveInfoLabel
+
 var points_amount := 0
 var points:PackedVector2Array	# end is always index = 0
 var connections:PackedInt32Array
@@ -21,6 +23,45 @@ func _ready() -> void:
 	spawn_controller.all_finished.connect(_all_finished)
 
 	Global.lost_revenue_changed.connect(_lost_revenue_changed)
+
+	# wave_info_label.text = "Hey!"
+	# await wait(1)
+	# wave_info_label.text = "You see that?"
+	# flash_circle()
+	# await wait(3)
+	# wave_info_label.text = "That's Canton Tower, major tourist spot"
+	# await wait(3)
+	# wave_info_label.text = "Major issue though,"
+	# await wait(2)
+	# wave_info_label.text = "We are not making enough cash"
+	# await wait(2)
+	# wave_info_label.text = "Tourists come and see it then leaves"
+	# await wait(2)
+	# wave_info_label.text = "With all their remaining cash of course"
+	# await wait(2)
+	# wave_info_label.text = "You see where im going right?"
+	# await wait(2)
+	# wave_info_label.text = "We need to open shops and charge these tourists of all their money"
+	# await wait(2)
+	# wave_info_label.text = "BEFORE they get to the tower, otherwise we risk losing profit!"
+	# await wait(2)
+	# wave_info_label.text = "Heres $100 to get you started"
+	Global.cash += 100
+
+	for i in range(5, 0, -1):
+		wave_info_label.text = "Wave 0 starting in %d seconds" % i
+		await wait(1)
+
+	wave_info_label.text = ""
+	spawn_controller.next_wave()
+
+func flash_circle() -> void:
+	var circle:Sprite2D = $Circle
+	circle.hide()
+	for i in 18:
+		circle.visible = !circle.visible
+		await wait(0.2)
+
 
 func initialise_from_path_tree() -> void:
 	points.clear()
@@ -94,7 +135,6 @@ func initialise_from_path_tree() -> void:
 		square_instance.position = mid
 		placement_markers.add_child(square_instance)
 
-
 # recursive function to map nodes onto graph
 func _process_path_node(node: PathNode, parent_index: int) -> void:
 	var index := points.size()
@@ -124,10 +164,27 @@ func get_next_point(cur: int) -> int:
 	return connections[cur]
 
 func _all_enemies_dead() -> void:
+
+	match spawn_controller.current_wave:
+		0:
+			if Global.lost_revenue:
+				wave_info_label.text = "Wow, you managed to lose us cash this quick"
+			else:
+				wave_info_label.text = "Nicely done"
+			await wait(1)
+		_:
+			pass
+
+	wave_info_label.text = "Starting wave %d" % (spawn_controller.current_wave + 1)
+	await wait(1)
 	spawn_controller.next_wave()
+	wave_info_label.text = ""
 
 func _all_finished() -> void:
 	print("All finished")
 
 func _lost_revenue_changed(value: float) -> void:
 	%LostRevenueLabel.text = "lost: $%s" % value
+
+func wait(secs:float) -> void:
+	await get_tree().create_timer(secs).timeout
