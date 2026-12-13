@@ -48,6 +48,9 @@ func upgrade() -> void:
 			$Timer.wait_time /= 2
 			salesman = $Salesman
 			salesman.show()
+			var collision:CollisionShape2D = tower_vision.get_child(0)
+			collision.shape.radius *= 1.4
+			$HoverPreview/VisionDisp.scale *= 1.4
 		3:
 			cost = 8.0
 			truck = $Truck

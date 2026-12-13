@@ -28,13 +28,14 @@ tower_hover_preview = NodePath("HoverPreview")
 shape = SubResource("CircleShape2D_kaci7")
 
 [node name="Vision" type="Area2D" parent="." unique_id=1639958969]
+visible = false
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Vision" unique_id=239310161]
 shape = SubResource("CircleShape2D_5kelj")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1331266225]
-modulate = Color(1, 1, 1, 0.08235294)
+modulate = Color(1, 1, 1, 0.03529412)
 scale = Vector2(192.21774, 192.21774)
 mesh = SubResource("SphereMesh_bn4ea")
 
