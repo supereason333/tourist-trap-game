@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://bmckkmdpowgof"]
 
 [ext_resource type="Script" uid="uid://0260whh78h1e" path="res://scripts/towers/slow_tower.gd" id="1_5kelj"]
-[ext_resource type="Texture2D" uid="uid://dum4vg28p767o" path="res://icon.svg" id="4_2idik"]
+[ext_resource type="Texture2D" uid="uid://d3yv61ug6ihp5" path="res://assets/internet_images/pantheon.jpg" id="3_kaci7"]
+[ext_resource type="Texture2D" uid="uid://bb01qeh0gwbxr" path="res://assets/internet_images/statue.jpg" id="4_5s26s"]
 [ext_resource type="PackedScene" uid="uid://b2ssn3ygyblsi" path="res://scenes/towers/placement_blocker.tscn" id="4_a4adj"]
+[ext_resource type="Texture2D" uid="uid://chjeub87yuty8" path="res://assets/internet_images/taj_mahal.jpg" id="5_fch4v"]
+[ext_resource type="Texture2D" uid="uid://bu0ovx16dfo0b" path="res://assets/internet_images/ticket.png" id="6_fch4v"]
+[ext_resource type="Texture2D" uid="uid://dugqphvyu2tph" path="res://assets/internet_images/surveillance.png" id="7_71x8q"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kaci7"]
 radius = 20.0
@@ -34,15 +38,36 @@ modulate = Color(1, 1, 1, 0.08235294)
 scale = Vector2(192.21774, 192.21774)
 mesh = SubResource("SphereMesh_bn4ea")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2113102858]
-modulate = Color(0, 0, 1, 1)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("4_2idik")
-
 [node name="HoverPreview" type="Node2D" parent="." unique_id=210901628]
 
 [node name="PlacementBlocker" parent="." unique_id=234804661 instance=ExtResource("4_a4adj")]
 
 [node name="Timer" type="Timer" parent="." unique_id=1741640489]
+
+[node name="BaseSprite" type="Sprite2D" parent="." unique_id=454583675]
+scale = Vector2(0.08977555, 0.08977556)
+texture = ExtResource("3_kaci7")
+
+[node name="Statue" type="Sprite2D" parent="." unique_id=372170185]
+visible = false
+scale = Vector2(0.13259669, 0.13259667)
+texture = ExtResource("4_5s26s")
+
+[node name="TajMahal" type="Sprite2D" parent="." unique_id=1275158179]
+visible = false
+scale = Vector2(0.088397786, 0.088397786)
+texture = ExtResource("5_fch4v")
+
+[node name="Ticket" type="Sprite2D" parent="." unique_id=1841640674]
+visible = false
+position = Vector2(0, 15)
+scale = Vector2(0.08247424, 0.022123897)
+texture = ExtResource("6_fch4v")
+
+[node name="Cameras" type="Sprite2D" parent="." unique_id=1538765684]
+visible = false
+position = Vector2(0, -24)
+scale = Vector2(0.088397786, 0.088397786)
+texture = ExtResource("7_71x8q")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timeout"]

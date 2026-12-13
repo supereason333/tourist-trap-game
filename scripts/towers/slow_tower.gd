@@ -20,12 +20,17 @@ func upgrade() -> void:
 	match upgrade_level:
 		1:
 			slow_multiplier = 0.7
+			$Statue.show()
+			$BaseSprite.hide()
 		2:
 			slow_multiplier = 0.6
+			$Statue.hide()
+			$TajMahal.show()
 		3:	# entry cost
-			pass
+			$Ticket.show()
 		4:	# ai eye tracking
 			$Timer.start()
+			$Cameras.show()
 
 func _on_timeout() -> void:
 	hits.clear()
