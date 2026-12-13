@@ -386,6 +386,7 @@ text = "awdawdawd"
 
 [node name="TowerUpgrader" type="PanelContainer" parent="CanvasLayer/MarginContainer/UI" unique_id=1540501396]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(200, 400)
 layout_mode = 1
 anchors_preset = 6
