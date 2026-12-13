@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://evvroepgm8y6"]
 
 [ext_resource type="Script" uid="uid://b53lo6nmtu7b8" path="res://scripts/towers/farm.gd" id="1_7guwe"]
-[ext_resource type="Texture2D" uid="uid://dum4vg28p767o" path="res://icon.svg" id="2_dr0s4"]
 [ext_resource type="PackedScene" uid="uid://b2ssn3ygyblsi" path="res://scenes/towers/placement_blocker.tscn" id="3_7guwe"]
+[ext_resource type="Texture2D" uid="uid://bboqnrapvlop2" path="res://assets/internet_images/farm.jpg" id="3_yk7k8"]
+[ext_resource type="Texture2D" uid="uid://dd6koidtxplcs" path="res://assets/internet_images/irrigation.jpg" id="4_7164q"]
+[ext_resource type="Texture2D" uid="uid://wdd4j344ydqx" path="res://assets/internet_images/kumquat.png" id="4_yk7k8"]
+[ext_resource type="Texture2D" uid="uid://5te7pjpdjyyk" path="res://assets/internet_images/sparkle.png" id="6_nl5u2"]
+[ext_resource type="Texture2D" uid="uid://7ul2wovivc4m" path="res://assets/internet_images/tractor.png" id="7_e28vp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7guwe"]
 radius = 20.0
@@ -16,16 +20,13 @@ metadata/_custom_type_script = "uid://cgbreypglvr40"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=723207484]
 shape = SubResource("CircleShape2D_7guwe")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1623552073]
-modulate = Color(0.26046243, 0.24495897, 0.23826179, 1)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("2_dr0s4")
-
 [node name="PlacementBlocker" parent="." unique_id=234804661 instance=ExtResource("3_7guwe")]
 
 [node name="HoverPreview" type="Node2D" parent="." unique_id=765512371]
 
 [node name="LabelMove" type="Control" parent="." unique_id=1298391069]
+visible = false
+z_index = 2
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -49,3 +50,30 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "$100"
+
+[node name="Farm" type="Sprite2D" parent="." unique_id=540129260]
+scale = Vector2(0.1041096, 0.104109585)
+texture = ExtResource("3_yk7k8")
+
+[node name="Irrigation" type="Sprite2D" parent="." unique_id=621535491]
+visible = false
+scale = Vector2(0.1041096, 0.104109585)
+texture = ExtResource("4_7164q")
+
+[node name="Kumquats" type="Sprite2D" parent="." unique_id=896967005]
+visible = false
+position = Vector2(16, 8)
+scale = Vector2(0.16, 0.15999997)
+texture = ExtResource("4_yk7k8")
+
+[node name="Sparkle" type="Sprite2D" parent="." unique_id=828524511]
+visible = false
+position = Vector2(17.999998, 10.999999)
+scale = Vector2(0.1041096, 0.104109585)
+texture = ExtResource("6_nl5u2")
+
+[node name="Tractor" type="Sprite2D" parent="." unique_id=1222926943]
+visible = false
+position = Vector2(-30.999998, 2.9999998)
+scale = Vector2(0.1041096, 0.104109585)
+texture = ExtResource("7_e28vp")

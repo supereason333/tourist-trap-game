@@ -229,6 +229,7 @@ spawn_node = NodePath("../Enemies")
 
 [node name="Towers" type="Node2D" parent="." unique_id=697326486]
 unique_name_in_owner = true
+physics_interpolation_mode = 2
 script = ExtResource("5_gbfbk")
 
 [node name="TowerSelecter" type="Area2D" parent="Towers" unique_id=830846282]
@@ -280,6 +281,7 @@ shape = SubResource("CircleShape2D_gbfbk")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Towers/TowerPreviewer" unique_id=1443574659]
 modulate = Color(1, 0, 0, 0.5686275)
+z_index = 1
 scale = Vector2(20, 20)
 mesh = SubResource("SphereMesh_gbfbk")
 

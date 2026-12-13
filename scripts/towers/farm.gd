@@ -3,11 +3,14 @@ extends Tower
 @onready var label:Label = $LabelMove/Label
 @onready var label_move:Control = $LabelMove
 
+@onready var tractor:Sprite2D = $Tractor
+
 var wave_money := 25.0
 
 func _tower_init() -> void:
 	Global.wave_started.connect(_wave_started)
 	label_move.hide()
+	set_process(false)
 
 func _wave_started(_wave: int) -> void:
 	Global.cash += wave_money
@@ -24,10 +27,22 @@ func upgrade() -> void:
 	match upgrade_level:
 		1:
 			wave_money = 50
+			$Kumquats.show()
 		2:
 			wave_money = 100
+			$Farm.hide()
+			$Irrigation.show()
 		3:
 			wave_money = 200
+			tractor.show()
+			set_process(true)
 		4:
 			wave_money = 350
+			$Sparkle.show()
 	label.text = "$%s" % wave_money
+
+var tractor_rotation := 0.0
+
+func _process(delta: float) -> void:
+	tractor_rotation += delta * 1.2
+	tractor.position = Vector2.UP.rotated(tractor_rotation) * 30
