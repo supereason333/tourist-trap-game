@@ -40,3 +40,15 @@ func _on_enemy_exited(enemy: Enemy) -> void:
 
 @abstract
 func upgrade()
+
+func charge_enemy(enemy:Enemy, cost:float) -> void:
+	if enemy.cash <= cost:
+		enemy.queue_free()
+		Global.cash += enemy.cash
+		total_charged += enemy.cash
+		enemy.cash = 0
+		# world cash update
+	else:
+		enemy.cash -= cost
+		Global.cash += cost
+		total_charged += cost

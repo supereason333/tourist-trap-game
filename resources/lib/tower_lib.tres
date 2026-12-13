@@ -49,12 +49,41 @@ texture = ExtResource("5_ytn8b")
 upgrades = Array[ExtResource("5_mso7u")]([SubResource("Resource_ijc05"), SubResource("Resource_rt4mw"), SubResource("Resource_mso7u"), SubResource("Resource_jynis")])
 metadata/_custom_type_script = "uid://bp7kqfltow2om"
 
+[sub_resource type="Resource" id="Resource_6yhqn"]
+script = ExtResource("5_mso7u")
+name = "Statue of liberty"
+desc = "Have a Statue of Liberty! Makes visitors slow down and look."
+cost = 200.0
+metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
+
+[sub_resource type="Resource" id="Resource_6cecq"]
+script = ExtResource("5_mso7u")
+name = "Taj Mahal"
+desc = "Build your very own Taj Mahal (or truck it over I don't mind). The beautiful architecture will surely have tourists take photos."
+cost = 400.0
+metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
+
+[sub_resource type="Resource" id="Resource_jmig2"]
+script = ExtResource("5_mso7u")
+name = "Entry ticketing"
+desc = "Charges a small fee for entry. (sightseeing is mandatory)"
+cost = 500.0
+metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
+
+[sub_resource type="Resource" id="Resource_e4j87"]
+script = ExtResource("5_mso7u")
+name = "AI Vision tracking"
+desc = "Visitors will surely look this way right? AI tracks their eyes, looking costs money, money is automaticaly charged when they look. "
+cost = 899.99
+metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
+
 [sub_resource type="Resource" id="Resource_0mx8r"]
 script = ExtResource("1_caemq")
 scene = ExtResource("2_evraf")
 preview_scene = ExtResource("2_6u08e")
 start_cost = 120.0
 texture = ExtResource("3_0mx8r")
+upgrades = Array[ExtResource("5_mso7u")]([SubResource("Resource_6yhqn"), SubResource("Resource_6cecq"), SubResource("Resource_jmig2"), SubResource("Resource_e4j87")])
 metadata/_custom_type_script = "uid://bp7kqfltow2om"
 
 [resource]

@@ -426,6 +426,7 @@ layout_mode = 2
 text = "Name"
 
 [node name="UpgradeInfoLabel" type="Label" parent="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox" unique_id=1453539580]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_vertical = 6
 text = "Higher damage

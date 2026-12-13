@@ -19,16 +19,7 @@ func _on_timeout() -> void:
 	queue_redraw()
 	for enemy in overlapping:
 		if enemy is Enemy:
-			if enemy.cash <= cost:
-				enemy.queue_free()
-				Global.cash += enemy.cash
-				total_charged += enemy.cash
-				enemy.cash = 0
-				# world cash update
-			else:
-				enemy.cash -= cost
-				Global.cash += cost
-				total_charged += cost
+			charge_enemy(enemy, cost)
 			last_hit_pos = enemy.global_position - global_position
 			return
 	last_hit_pos = Vector2.ZERO
