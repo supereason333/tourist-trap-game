@@ -2,9 +2,15 @@ extends Tower
 
 @onready var timer:Timer = $Timer
 
+var truck:Sprite2D
+var salesman:Sprite2D
+
 var cost := 2.0	# damage
 
 var last_hit_pos := Vector2.ZERO
+
+func _tower_init() -> void:
+	set_process(false)
 
 func _on_enemy_entered(_enemy: Enemy) -> void:
 	if timer.is_stopped():
@@ -28,6 +34,8 @@ func _on_timeout() -> void:
 func _draw() -> void:
 	if last_hit_pos:
 		draw_line(Vector2.ZERO, last_hit_pos, Color.GREEN, 2)
+		if salesman:
+			salesman.position = last_hit_pos
 
 func upgrade() -> void:
 	if upgrade_level >= max_upgrade_level: return
@@ -35,10 +43,24 @@ func upgrade() -> void:
 	match upgrade_level:
 		1:
 			cost = 3.0
+			$PremiumFruit.show()
 		2:
 			$Timer.wait_time /= 2
+			salesman = $Salesman
+			salesman.show()
 		3:
 			cost = 8.0
+			truck = $Truck
+			truck.show()
+			set_process(true)
 		4:
 			cost = 12
 			$Timer.wait_time /= 2
+			$NormalSprite.hide()
+			$ShopSprite.show()
+
+var truck_rotation := 0.0
+
+func _process(delta: float) -> void:
+	truck_rotation += delta * 1.2
+	truck.position = Vector2.UP.rotated(truck_rotation) * 30
