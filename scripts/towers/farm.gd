@@ -11,6 +11,7 @@ func _tower_init() -> void:
 	Global.wave_started.connect(_wave_started)
 	label_move.hide()
 	set_process(false)
+	label.text = "$%s" % wave_money
 
 func _wave_started(_wave: int) -> void:
 	Global.cash += wave_money

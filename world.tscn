@@ -60,6 +60,9 @@ path_tree_root = NodePath("PathNode")
 spawn_controller = NodePath("SpawnController")
 movement_controller = NodePath("MovementController")
 
+[node name="WaveTimeout" type="Timer" parent="." unique_id=702754436]
+wait_time = 10.0
+
 [node name="PathNode" type="Node2D" parent="." unique_id=2039909187]
 position = Vector2(968, 699)
 script = ExtResource("2_fj7yv")
@@ -519,6 +522,7 @@ rotation = -1.5707964
 scale = Vector2(4.7509937, 0.42048657)
 mesh = SubResource("PrismMesh_wse8f")
 
+[connection signal="timeout" from="WaveTimeout" to="." method="_on_wave_timeout_timeout"]
 [connection signal="pressed" from="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox/CloseButton" to="CanvasLayer/MarginContainer/UI/TowerUpgrader" method="close"]
 [connection signal="pressed" from="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox/UpgradeButton" to="CanvasLayer/MarginContainer/UI/TowerUpgrader" method="_on_upgrade_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox/SellButton" to="CanvasLayer/MarginContainer/UI/TowerUpgrader" method="_on_sell_button_pressed"]

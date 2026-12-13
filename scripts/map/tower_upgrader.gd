@@ -16,7 +16,12 @@ func _ready() -> void:
 	set_process(false)
 
 func show_panel(_tower: Tower) -> void:
+	if tower:
+		tower.selected -= 1
+		if tower.tree_exiting.is_connected(close):
+			tower.tree_exiting.disconnect(close)
 	tower = _tower
+	tower.selected += 1
 	if !tower.tree_exiting.is_connected(close):
 		tower.tree_exiting.connect(close)
 
@@ -33,6 +38,7 @@ func close() -> void:
 	if tower:
 		if tower.tree_exiting.is_connected(close):
 			tower.tree_exiting.disconnect(close)
+		tower.selected -= 1
 	set_process(false)
 	tower = null
 	hide()

@@ -8,6 +8,7 @@ const PATH_UNPLACABLE_RADIUS := 20
 @export var movement_controller:MovementController
 
 @onready var wave_info_label:Label = %WaveInfoLabel
+@onready var wave_timeout_timer:Timer = $WaveTimeout
 
 var points_amount := 0
 var points:PackedVector2Array	# end is always index = 0
@@ -15,6 +16,8 @@ var connections:PackedInt32Array
 var starts:PackedInt32Array
 var start_pos:PackedVector2Array
 var start_move_dirs:PackedVector2Array
+
+var between_waves := false
 
 func _ready() -> void:
 	initialise_from_path_tree()
@@ -167,6 +170,11 @@ func get_next_point(cur: int) -> int:
 	return connections[cur]
 
 func _all_enemies_dead() -> void:
+	next_wave()
+
+func next_wave() -> void:
+	if between_waves: return
+	between_waves = true
 
 	match spawn_controller.current_wave:
 		0:
@@ -185,6 +193,9 @@ func _all_enemies_dead() -> void:
 	await wait(3)
 	spawn_controller.next_wave()
 	wave_info_label.text = ""
+	wave_timeout_timer.start()
+
+	between_waves = false
 
 func _all_finished() -> void:
 	print("All finished")
@@ -194,3 +205,6 @@ func _lost_revenue_changed(value: float) -> void:
 
 func wait(secs:float) -> void:
 	await get_tree().create_timer(secs).timeout
+
+func _on_wave_timeout_timeout() -> void:
+	next_wave()

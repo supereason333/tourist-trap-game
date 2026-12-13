@@ -11,6 +11,14 @@ var id:StringName
 var upgrade_level := 0
 var max_upgrade_level := 0
 
+var selected := 0:
+	set(value):
+		selected = value
+		if selected > 0:
+			tower_hover_preview.show()
+		else:
+			tower_hover_preview.hide()
+
 func _ready() -> void:
 	if tower_vision:
 		tower_vision.area_entered.connect(__on_area_entered)

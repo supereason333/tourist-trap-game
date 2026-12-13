@@ -117,7 +117,7 @@ func _process(_delta: float) -> void:
 
 func _selecter_area_entered(area:Area2D) -> void:
 	if area is Tower:
-		area.tower_hover_preview.show()
+		area.selected += 1
 	elif area is Enemy:
 		hover_disp.show()
 		hover_enemy = area
@@ -125,7 +125,7 @@ func _selecter_area_entered(area:Area2D) -> void:
 
 func _selecter_area_exited(area:Area2D) -> void:
 	if area is Tower:
-		area.tower_hover_preview.hide()
+		area.selected -= 1
 	elif area is Enemy:
 		for enemy in tower_selecter.get_overlapping_areas():
 			if enemy is Enemy:
