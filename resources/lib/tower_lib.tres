@@ -6,8 +6,39 @@
 [ext_resource type="PackedScene" uid="uid://bmckkmdpowgof" path="res://scenes/towers/slow_tower.tscn" id="2_evraf"]
 [ext_resource type="Texture2D" uid="uid://dum4vg28p767o" path="res://icon.svg" id="3_0mx8r"]
 [ext_resource type="PackedScene" uid="uid://dvtkx8r34v3ng" path="res://scenes/towers/fruit_stall.tscn" id="4_c4iwv"]
+[ext_resource type="Script" uid="uid://b6gqpfet7bsmx" path="res://scripts/tower/tower_upgrade_data.gd" id="5_mso7u"]
 [ext_resource type="PackedScene" uid="uid://c12ww7x46v5e3" path="res://scenes/towers/fruit_stall_display.tscn" id="5_rt4mw"]
 [ext_resource type="Texture2D" uid="uid://due31id7nx3ch" path="res://assets/map.png" id="5_ytn8b"]
+
+[sub_resource type="Resource" id="Resource_ijc05"]
+script = ExtResource("5_mso7u")
+name = "Premium fruits"
+desc = "Sells more expensive fruits"
+cost = 50.0
+metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
+
+[sub_resource type="Resource" id="Resource_rt4mw"]
+script = ExtResource("5_mso7u")
+name = "Salesman"
+desc = "2x the salesman, 2x the fruit selling speed
+Reaches more tourists"
+cost = 150.0
+metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
+
+[sub_resource type="Resource" id="Resource_mso7u"]
+script = ExtResource("5_mso7u")
+name = "Supply chain"
+desc = "Buying fruit bulk directly from growers allow cheaper prices and greater profits"
+cost = 300.0
+metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
+
+[sub_resource type="Resource" id="Resource_jynis"]
+script = ExtResource("5_mso7u")
+name = "Shopfront overhaul"
+desc = "Impressing all the tourists with this one. 
+Greatly increases profits, reach and speed. "
+cost = 800.0
+metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
 
 [sub_resource type="Resource" id="Resource_6u08e"]
 script = ExtResource("1_caemq")
@@ -15,6 +46,7 @@ scene = ExtResource("4_c4iwv")
 preview_scene = ExtResource("5_rt4mw")
 start_cost = 70.0
 texture = ExtResource("5_ytn8b")
+upgrades = Array[ExtResource("5_mso7u")]([SubResource("Resource_ijc05"), SubResource("Resource_rt4mw"), SubResource("Resource_mso7u"), SubResource("Resource_jynis")])
 metadata/_custom_type_script = "uid://bp7kqfltow2om"
 
 [sub_resource type="Resource" id="Resource_0mx8r"]

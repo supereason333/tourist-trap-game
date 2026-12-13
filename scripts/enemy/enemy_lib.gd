@@ -8,4 +8,5 @@ func get_new(id: StringName) -> Enemy:
 	if !packed: return null
 	var enemy:Enemy = packed.instantiate()
 	enemy.cash = enemy.start_cash
+	enemy.id = id
 	return enemy

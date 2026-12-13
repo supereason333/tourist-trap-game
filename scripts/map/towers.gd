@@ -9,6 +9,9 @@ class_name TowerMngr
 @onready var hover_disp:PanelContainer = $TowerSelecter/EnemyHoverDisp
 @onready var hover_disp_label:Label = $TowerSelecter/EnemyHoverDisp/VBox/Label
 @onready var hover_disp_progress:ProgressBar = $TowerSelecter/EnemyHoverDisp/VBox/ProgressBar
+@onready var hover_disp_name_label:Label = $TowerSelecter/EnemyHoverDisp/VBox/NameLabel
+
+@onready var tower_upgrader:TowerUpgrader = %TowerUpgrader
 
 var can_place := false
 var previewing_tower := false
@@ -101,12 +104,13 @@ func _unhandled_input(event: InputEvent) -> void:
 						break
 				if tower:
 					print(tower)
-					# do select tower ui and stuff for upgrading
+					tower_upgrader.show_panel(tower)
 
 func _process(_delta: float) -> void:
 	if hover_enemy:
 		if !is_instance_valid(hover_enemy):
 			hover_enemy = null
+			hover_disp.hide()
 			return
 		hover_disp_label.text = "$%s / $%s" % [hover_enemy.cash, hover_enemy.start_cash]
 		hover_disp_progress.value = hover_enemy.cash
@@ -119,6 +123,7 @@ func _selecter_area_entered(area:Area2D) -> void:
 	elif area is Enemy:
 		hover_disp.show()
 		hover_enemy = area
+		hover_disp_name_label.text = area.id
 
 func _selecter_area_exited(area:Area2D) -> void:
 	if area is Tower:
@@ -127,6 +132,7 @@ func _selecter_area_exited(area:Area2D) -> void:
 		for enemy in tower_selecter.get_overlapping_areas():
 			if enemy is Enemy:
 				hover_enemy = enemy
+				hover_disp_name_label.text = enemy.id
 				return
 		hover_disp.hide()
 		hover_enemy = null

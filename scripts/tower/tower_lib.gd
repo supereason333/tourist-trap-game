@@ -10,6 +10,8 @@ func get_tower(id:StringName) -> Tower:
 	tower.set_process(false)
 	tower.set_physics_process(false)
 	tower.disabled = true
+	tower.id = id
+	tower.max_upgrade_level = t.upgrades.size()
 	return tower
 
 func get_tower_preview(id:StringName) -> Tower:

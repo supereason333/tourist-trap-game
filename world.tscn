@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://c3dlukmrfljfi" path="res://scripts/map/tower_select.gd" id="6_dwbse"]
 [ext_resource type="Texture2D" uid="uid://dum4vg28p767o" path="res://icon.svg" id="7_pkg7o"]
 [ext_resource type="Script" uid="uid://bbljtq8df67x7" path="res://top_left_disp.gd" id="8_ioo17"]
+[ext_resource type="Script" uid="uid://kc32he366att" path="res://scripts/map/tower_upgrader.gd" id="10_wse8f"]
+[ext_resource type="Script" uid="uid://c8y6brdds5h1n" path="res://money_button.gd" id="11_ic0uy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ioo17"]
 
@@ -47,6 +49,10 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 metadata/_snap_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ioo17"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_wse8f"]
 
 [node name="World" type="Node2D" unique_id=2133522092 node_paths=PackedStringArray("path_tree_root", "spawn_controller", "movement_controller")]
 script = ExtResource("1_f3sb7")
@@ -242,6 +248,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_ic0uy")
 [node name="VBox" type="VBoxContainer" parent="Towers/TowerSelecter/EnemyHoverDisp" unique_id=1646933254]
 layout_mode = 2
 
+[node name="NameLabel" type="Label" parent="Towers/TowerSelecter/EnemyHoverDisp/VBox" unique_id=1671627004]
+layout_mode = 2
+text = "enemy_id"
+
 [node name="ProgressBar" type="ProgressBar" parent="Towers/TowerSelecter/EnemyHoverDisp/VBox" unique_id=1265255810]
 custom_minimum_size = Vector2(100, 10)
 layout_mode = 2
@@ -374,6 +384,78 @@ expand_mode = 2
 layout_mode = 2
 text = "awdawdawd"
 
+[node name="TowerUpgrader" type="PanelContainer" parent="CanvasLayer/MarginContainer/UI" unique_id=1540501396]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 400)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("10_wse8f")
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/MarginContainer/UI/TowerUpgrader" unique_id=545022508]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox" unique_id=1543870026]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "X"
+
+[node name="TowerNameLabel" type="Label" parent="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox" unique_id=881950591]
+layout_mode = 2
+text = "Tower"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox" unique_id=739664419]
+layout_mode = 2
+
+[node name="NextUpgradeLabel" type="Label" parent="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox" unique_id=2018340576]
+layout_mode = 2
+text = "Next upgrade:"
+
+[node name="UpgradeNameLabel" type="Label" parent="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox" unique_id=1148341809]
+layout_mode = 2
+text = "Name"
+
+[node name="UpgradeInfoLabel" type="Label" parent="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox" unique_id=1453539580]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Higher damage
+awdwa
+better tower wdawd awd ad awd awd awd wad awd awd awd awd aw dwa dwa daw d awd wad wad aw a "
+autowrap_mode = 3
+
+[node name="TotalChargedLabel" type="Label" parent="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox" unique_id=1903584500]
+layout_mode = 2
+text = "Total charged: $0.0"
+
+[node name="UpgradeButton" type="Button" parent="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox" unique_id=821734923]
+layout_mode = 2
+text = "Upgrade: $0.0"
+
+[node name="SellButton" type="Button" parent="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox" unique_id=302840104]
+layout_mode = 2
+text = "Sell: $0.0"
+
+[node name="MoneyButton" type="Button" parent="CanvasLayer/MarginContainer/UI" unique_id=1900864171]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -8.0
+offset_bottom = 8.0
+grow_horizontal = 0
+text = "Money"
+script = ExtResource("11_ic0uy")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1990333699]
 offset = Vector2(960, 540)
 
@@ -381,3 +463,59 @@ offset = Vector2(960, 540)
 visible = false
 position = Vector2(973, 711)
 texture = SubResource("GradientTexture2D_wse8f")
+
+[node name="Arrows" type="Node2D" parent="." unique_id=1461715907]
+visible = false
+modulate = Color(0, 1, 0, 1)
+
+[node name="1" type="MeshInstance2D" parent="Arrows" unique_id=1298101636]
+position = Vector2(336, 272)
+scale = Vector2(100, 8)
+mesh = SubResource("BoxMesh_ioo17")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Arrows/1" unique_id=1076593365]
+position = Vector2(0.6999999, 9.298118e-16)
+rotation = -1.5707964
+scale = Vector2(4.7509937, 0.42048657)
+mesh = SubResource("PrismMesh_wse8f")
+
+[node name="2" type="MeshInstance2D" parent="Arrows" unique_id=226398956]
+position = Vector2(751, 83.99997)
+rotation = 1.5707964
+scale = Vector2(100, 8)
+mesh = SubResource("BoxMesh_ioo17")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Arrows/2" unique_id=351668186]
+position = Vector2(0.6999999, 9.298118e-16)
+rotation = -1.5707964
+scale = Vector2(4.7509937, 0.42048657)
+mesh = SubResource("PrismMesh_wse8f")
+
+[node name="3" type="MeshInstance2D" parent="Arrows" unique_id=271970215]
+position = Vector2(1080, 85.99999)
+rotation = 1.5707964
+scale = Vector2(100, 8)
+mesh = SubResource("BoxMesh_ioo17")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Arrows/3" unique_id=141990363]
+position = Vector2(0.6999999, 9.298118e-16)
+rotation = -1.5707964
+scale = Vector2(4.7509937, 0.42048657)
+mesh = SubResource("PrismMesh_wse8f")
+
+[node name="4" type="MeshInstance2D" parent="Arrows" unique_id=284180571]
+position = Vector2(1505, 1003.99994)
+rotation = 4.712389
+scale = Vector2(100, 8)
+mesh = SubResource("BoxMesh_ioo17")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Arrows/4" unique_id=143892784]
+position = Vector2(0.6999999, 9.298118e-16)
+rotation = -1.5707964
+scale = Vector2(4.7509937, 0.42048657)
+mesh = SubResource("PrismMesh_wse8f")
+
+[connection signal="pressed" from="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox/CloseButton" to="CanvasLayer/MarginContainer/UI/TowerUpgrader" method="close"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox/UpgradeButton" to="CanvasLayer/MarginContainer/UI/TowerUpgrader" method="_on_upgrade_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox/SellButton" to="CanvasLayer/MarginContainer/UI/TowerUpgrader" method="_on_sell_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/UI/MoneyButton" to="CanvasLayer/MarginContainer/UI/MoneyButton" method="_on_pressed"]

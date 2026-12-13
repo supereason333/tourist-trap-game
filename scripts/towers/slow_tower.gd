@@ -10,3 +10,6 @@ func _on_enemy_exited(enemy: Enemy) -> void:
 	if !multipliers.has(enemy): return
 	enemy.real_speed /= multipliers[enemy]
 	multipliers.erase(enemy)
+
+func upgrade() -> void:
+	pass

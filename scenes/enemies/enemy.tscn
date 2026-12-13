@@ -8,6 +8,7 @@ radius = 17.888544
 
 [node name="Enemy" type="Area2D" unique_id=289497280]
 script = ExtResource("1_8e3ao")
+speed = 60.0
 start_cash = 5.0
 metadata/_custom_type_script = "uid://bjo2dwiioff6w"
 

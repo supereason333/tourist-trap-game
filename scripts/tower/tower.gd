@@ -1,3 +1,4 @@
+@abstract
 extends Area2D
 class_name Tower
 
@@ -7,6 +8,9 @@ class_name Tower
 
 var disabled := true
 var total_charged := 0.0
+var id:StringName
+var upgrade_level := 0
+var max_upgrade_level := 0
 
 func _ready() -> void:
 	tower_vision.area_entered.connect(__on_area_entered)
@@ -33,3 +37,6 @@ func _on_enemy_entered(enemy: Enemy) -> void:
 
 func _on_enemy_exited(enemy: Enemy) -> void:
 	pass
+
+@abstract
+func upgrade()

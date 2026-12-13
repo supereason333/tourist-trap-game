@@ -48,9 +48,12 @@ func _ready() -> void:
 	# wave_info_label.text = "Heres $100 to get you started"
 	Global.cash += 100
 
+	var arrows:Node2D = $Arrows
 	for i in range(5, 0, -1):
 		wave_info_label.text = "Wave 0 starting in %d seconds" % i
+		arrows.visible = !arrows.visible
 		await wait(1)
+	arrows.hide()
 
 	wave_info_label.text = ""
 	spawn_controller.next_wave()
@@ -171,12 +174,15 @@ func _all_enemies_dead() -> void:
 				wave_info_label.text = "Wow, you managed to lose us cash this quick"
 			else:
 				wave_info_label.text = "Nicely done"
-			await wait(1)
+			await wait(2)
+			wave_info_label.text = "Heres $70"
+			Global.cash += 70
+			await wait(2)
 		_:
 			pass
 
 	wave_info_label.text = "Starting wave %d" % (spawn_controller.current_wave + 1)
-	await wait(1)
+	await wait(3)
 	spawn_controller.next_wave()
 	wave_info_label.text = ""
 
