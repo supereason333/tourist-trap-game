@@ -42,3 +42,7 @@ texture = ExtResource("4_2idik")
 [node name="HoverPreview" type="Node2D" parent="." unique_id=210901628]
 
 [node name="PlacementBlocker" parent="." unique_id=234804661 instance=ExtResource("4_a4adj")]
+
+[node name="Timer" type="Timer" parent="." unique_id=1741640489]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timeout"]

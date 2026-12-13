@@ -1,8 +1,8 @@
 extends Tower
 
 var entry_cost := 10.0
-var cost := 0.0
-var slow_multiplier := 0.9
+var look_cost := 3.0
+var slow_multiplier := 0.8
 
 func _on_enemy_entered(enemy: Enemy) -> void:
 	enemy.add_multiplier(self, slow_multiplier)
@@ -17,10 +17,16 @@ func upgrade() -> void:
 	upgrade_level += 1
 	match upgrade_level:
 		1:
-			slow_multiplier = 0.8
-		2:
 			slow_multiplier = 0.7
+		2:
+			slow_multiplier = 0.6
 		3:	# entry cost
 			pass
 		4:	# ai eye tracking
-			pass
+			$Timer.start()
+
+
+func _on_timeout() -> void:
+	for area in tower_vision.get_overlapping_areas():
+		if area is Enemy:
+			charge_enemy(area, look_cost)

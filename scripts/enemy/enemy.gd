@@ -27,6 +27,6 @@ func set_speed() -> void:
 		return
 	var min_mult := INF
 	for mult in movement_multipliers.values():
-		if mult < min:
+		if mult < min_mult:
 			min_mult = mult
 	real_speed = speed * min_mult
