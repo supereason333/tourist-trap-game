@@ -9,6 +9,7 @@ const PATH_UNPLACABLE_RADIUS := 20
 
 @onready var wave_info_label:Label = %WaveInfoLabel
 @onready var wave_timeout_timer:Timer = $WaveTimeout
+@onready var fish:Fish = %Fish
 
 var points_amount := 0
 var points:PackedVector2Array	# end is always index = 0
@@ -22,34 +23,36 @@ var between_waves := false
 func _ready() -> void:
 	initialise_from_path_tree()
 
+	Global.game_lost.connect(_game_lost)
+
 	movement_controller.all_enemies_dead.connect(_all_enemies_dead)
 	spawn_controller.all_finished.connect(_all_finished)
 
-	Global.lost_revenue_changed.connect(_lost_revenue_changed)
-
-	# wave_info_label.text = "Hey!"
-	# await wait(1)
-	# wave_info_label.text = "You see that?"
-	# flash_circle()
-	# await wait(3)
-	# wave_info_label.text = "That's Canton Tower, major tourist spot"
-	# await wait(3)
-	# wave_info_label.text = "Major issue though,"
-	# await wait(2)
-	# wave_info_label.text = "We are not making enough cash"
-	# await wait(2)
-	# wave_info_label.text = "Tourists come and see it then leaves"
-	# await wait(2)
-	# wave_info_label.text = "With all their remaining cash of course"
-	# await wait(2)
-	# wave_info_label.text = "You see where im going right?"
-	# await wait(2)
-	# wave_info_label.text = "We need to open shops and charge these tourists of all their money"
-	# await wait(2)
-	# wave_info_label.text = "BEFORE they get to the tower, otherwise we risk losing profit!"
-	# await wait(2)
-	# wave_info_label.text = "Heres $100 to get you started"
+	fish.text = "Hey!"
+	await wait(3)
+	fish.text = "You see that?"
+	flash_circle()
+	await wait(3)
+	fish.text = "That's Canton Tower, major tourist spot"
+	await wait(3)
+	fish.text = "Major issue though,"
+	await wait(2)
+	fish.text = "We are not making enough cash"
+	await wait(2)
+	fish.text = "Tourists come and see it then leaves"
+	await wait(2)
+	fish.text = "With all their remaining cash of course"
+	await wait(2)
+	fish.text = "You see where im going right?"
+	await wait(2)
+	fish.text = "We need to open shops and charge these tourists of all their money"
+	await wait(2)
+	fish.text = "BEFORE they get to the tower, otherwise we risk losing profit!"
+	await wait(2)
+	fish.text = "Heres $100 to get you started"
 	Global.cash += 100
+	await wait(2)
+	fish.hide()
 
 	var arrows:Node2D = $Arrows
 	for i in range(5, 0, -1):
@@ -179,18 +182,21 @@ func next_wave() -> void:
 	match spawn_controller.current_wave:
 		0:
 			if Global.lost_revenue:
-				wave_info_label.text = "Wow, you managed to lose us cash this quick"
+				fish.text = "Wow, you managed to lose us cash this quick"
 			else:
-				wave_info_label.text = "Nicely done"
+				fish.text = "Nicely done"
 			await wait(2)
-			wave_info_label.text = "Heres $70"
+			fish.text = "Heres $70"
 			Global.cash += 70
 			await wait(2)
+			fish.hide()
 		_:
 			pass
 
-	wave_info_label.text = "Starting wave %d" % (spawn_controller.current_wave + 1)
-	await wait(3)
+	for i in range(3, 0, -1):
+		wave_info_label.text = "Wave %d starting in %d seconds" % [spawn_controller.current_wave + 1, i]
+		await wait(1)
+
 	spawn_controller.next_wave()
 	wave_info_label.text = ""
 	wave_timeout_timer.start()
@@ -200,11 +206,14 @@ func next_wave() -> void:
 func _all_finished() -> void:
 	print("All finished")
 
-func _lost_revenue_changed(value: float) -> void:
-	%LostRevenueLabel.text = "lost: $%s" % value
-
 func wait(secs:float) -> void:
 	await get_tree().create_timer(secs).timeout
 
 func _on_wave_timeout_timeout() -> void:
 	next_wave()
+
+func _game_lost() -> void:
+	$Enemies.queue_free()
+	$SpawnController.queue_free()
+	$MovementController.queue_free()
+	$WaveTimeout.queue_free()

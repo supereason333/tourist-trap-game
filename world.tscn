@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://bbljtq8df67x7" path="res://top_left_disp.gd" id="8_ioo17"]
 [ext_resource type="Script" uid="uid://kc32he366att" path="res://scripts/map/tower_upgrader.gd" id="10_wse8f"]
 [ext_resource type="Script" uid="uid://c8y6brdds5h1n" path="res://money_button.gd" id="11_ic0uy"]
+[ext_resource type="Script" uid="uid://cwx1feh5otmo0" path="res://fish.gd" id="12_2o6r5"]
+[ext_resource type="Texture2D" uid="uid://b5o5j1euvbxc" path="res://assets/internet_images/fish.jpg" id="12_k3n1d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ioo17"]
 
@@ -35,6 +37,20 @@ radius = 20.0
 radius = 1.0
 height = 2.0
 radial_segments = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2o6r5"]
+bg_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70uel"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_2o6r5"]
+radial_segments = 4
+
+[sub_resource type="PrismMesh" id="PrismMesh_70uel"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hiqwa"]
+font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Gradient" id="Gradient_ioo17"]
 interpolation_mode = 1
@@ -334,12 +350,13 @@ offset_bottom = 40.0
 script = ExtResource("8_ioo17")
 
 [node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/MarginContainer/UI/TopLeft" unique_id=494017207]
-custom_minimum_size = Vector2(200, 20)
+custom_minimum_size = Vector2(300, 40)
 layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_2o6r5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_70uel")
 show_percentage = false
 
 [node name="LostRevenueLabel" type="Label" parent="CanvasLayer/MarginContainer/UI/TopLeft" unique_id=1368575262]
-unique_name_in_owner = true
 layout_mode = 2
 text = "lost: $0.0 / $0.0"
 
@@ -462,6 +479,64 @@ offset_bottom = 8.0
 grow_horizontal = 0
 text = "Money"
 script = ExtResource("11_ic0uy")
+
+[node name="Fish" type="Control" parent="CanvasLayer/MarginContainer/UI" unique_id=1044307380]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+script = ExtResource("12_2o6r5")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/MarginContainer/UI/Fish" unique_id=1455633514]
+layout_mode = 0
+offset_left = 193.0
+offset_top = -419.0
+offset_right = 559.1478
+offset_bottom = -174.0
+texture = ExtResource("12_k3n1d")
+expand_mode = 1
+
+[node name="Control" type="Control" parent="CanvasLayer/MarginContainer/UI/Fish" unique_id=1360110766]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 662.0
+offset_top = -549.0
+offset_right = 662.0
+offset_bottom = -549.0
+
+[node name="SpeechBubble" type="MeshInstance2D" parent="CanvasLayer/MarginContainer/UI/Fish/Control" unique_id=1738880828]
+scale = Vector2(479.61053, 206.25005)
+mesh = SubResource("SphereMesh_2o6r5")
+
+[node name="Arrow" type="MeshInstance2D" parent="CanvasLayer/MarginContainer/UI/Fish/Control" unique_id=1469689343]
+position = Vector2(-145.00003, 109.999985)
+rotation = 0.8800732
+scale = Vector2(112.999985, 211)
+mesh = SubResource("PrismMesh_70uel")
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/UI/Fish/Control" unique_id=546978280]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "wordlwald awdwadawda dahudowd oadh w;dh ;weoifhwa ufh; wehd lwekweliw a;edad"
+label_settings = SubResource("LabelSettings_hiqwa")
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1990333699]
 offset = Vector2(960, 540)
