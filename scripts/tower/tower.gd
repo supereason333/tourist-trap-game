@@ -1,4 +1,3 @@
-@abstract
 extends Area2D
 class_name Tower
 
@@ -13,9 +12,14 @@ var upgrade_level := 0
 var max_upgrade_level := 0
 
 func _ready() -> void:
-	tower_vision.area_entered.connect(__on_area_entered)
-	tower_vision.area_exited.connect(__on_area_exited)
+	if tower_vision:
+		tower_vision.area_entered.connect(__on_area_entered)
+		tower_vision.area_exited.connect(__on_area_exited)
 	tower_hover_preview.hide()
+	_tower_init()
+
+func _tower_init() -> void:
+	pass
 
 func __on_area_entered(area: Area2D) -> void:
 	if area is Enemy:
@@ -25,21 +29,14 @@ func __on_area_exited(area: Area2D) -> void:
 	if area is Enemy:
 		_on_enemy_exited(area)
 
-
-func _on_wave_start(wave: int) -> void:
-	pass
-
-func _on_wave_end(wave: int) -> void:
-	pass
-
 func _on_enemy_entered(enemy: Enemy) -> void:
 	pass
 
 func _on_enemy_exited(enemy: Enemy) -> void:
 	pass
 
-@abstract
-func upgrade()
+func upgrade() -> void:
+	pass
 
 func charge_enemy(enemy:Enemy, cost:float) -> void:
 	if enemy.cash <= cost:

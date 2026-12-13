@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://evvroepgm8y6"]
+
+[ext_resource type="Script" uid="uid://b53lo6nmtu7b8" path="res://scripts/towers/farm.gd" id="1_7guwe"]
+[ext_resource type="Texture2D" uid="uid://dum4vg28p767o" path="res://icon.svg" id="2_dr0s4"]
+[ext_resource type="PackedScene" uid="uid://b2ssn3ygyblsi" path="res://scenes/towers/placement_blocker.tscn" id="3_7guwe"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7guwe"]
+radius = 20.0
+
+[node name="Farm" type="Area2D" unique_id=1098061550 node_paths=PackedStringArray("tower_blocker_display", "tower_hover_preview")]
+script = ExtResource("1_7guwe")
+tower_blocker_display = NodePath("PlacementBlocker")
+tower_hover_preview = NodePath("HoverPreview")
+metadata/_custom_type_script = "uid://cgbreypglvr40"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=723207484]
+shape = SubResource("CircleShape2D_7guwe")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1623552073]
+modulate = Color(0.26046243, 0.24495897, 0.23826179, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_dr0s4")
+
+[node name="PlacementBlocker" parent="." unique_id=234804661 instance=ExtResource("3_7guwe")]
+
+[node name="HoverPreview" type="Node2D" parent="." unique_id=765512371]
+
+[node name="LabelMove" type="Control" parent="." unique_id=1298391069]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="LabelMove" unique_id=1967506414]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "$100"

@@ -1,6 +1,7 @@
 extends Node
 
 signal lost_revenue_changed(value: float)
+signal wave_started(wave: int)
 
 @export var enemy_lib:EnemyLib
 @export var tower_lib:TowerLib

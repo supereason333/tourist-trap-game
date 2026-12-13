@@ -29,7 +29,7 @@ func _draw() -> void:
 	if last_hit_pos:
 		draw_line(Vector2.ZERO, last_hit_pos, Color.GREEN, 2)
 
-func upgrade():
+func upgrade() -> void:
 	if upgrade_level >= max_upgrade_level: return
 	upgrade_level += 1
 	match upgrade_level:

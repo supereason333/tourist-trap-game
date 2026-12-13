@@ -16,6 +16,9 @@ func _ready() -> void:
 		world = owner
 	else:
 		queue_free()
+		return
+
+	wave_started.connect(Global.wave_started.emit)
 
 func spawn_wave(_wave: int) -> bool:
 	return false

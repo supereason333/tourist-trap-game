@@ -108,13 +108,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(_delta: float) -> void:
 	if hover_enemy:
-		if !is_instance_valid(hover_enemy):
-			hover_enemy = null
-			hover_disp.hide()
-			return
 		hover_disp_label.text = "$%s / $%s" % [hover_enemy.cash, hover_enemy.start_cash]
 		hover_disp_progress.value = hover_enemy.cash
 		hover_disp_progress.max_value = hover_enemy.start_cash
+	else:
+		hover_disp.visible = false
 
 
 func _selecter_area_entered(area:Area2D) -> void:
