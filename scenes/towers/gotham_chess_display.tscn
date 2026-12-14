@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cdvyyyjos5d26"]
+
+[ext_resource type="Texture2D" uid="uid://lok0t04l7uv0" path="res://assets/internet_images/gothamchess.png" id="1_cthmd"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_qo8ja"]
+
+[node name="FruitStallDisplay" type="Node2D" unique_id=1828698040]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=542389447]
+position = Vector2(1, 18)
+scale = Vector2(0.27692306, 0.2769231)
+texture = ExtResource("1_cthmd")
+
+[node name="VisionDisp" type="MeshInstance2D" parent="." unique_id=755464342]
+modulate = Color(1, 1, 1, 0.08235294)
+position = Vector2(0, 0.00035910748)
+scale = Vector2(1285.456, 1285.456)
+mesh = SubResource("SphereMesh_qo8ja")

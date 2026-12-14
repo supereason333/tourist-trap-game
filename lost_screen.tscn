@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://beh36bn3fglrl"]
+
+[ext_resource type="Script" uid="uid://cc1ctk7o5rw64" path="res://win_screen.gd" id="1_tg3wy"]
+
+[node name="LostScreen" type="Control" unique_id=830946481]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tg3wy")
+
+[node name="Label" type="Label" parent="." unique_id=1932357566]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -433.0
+offset_top = -372.00003
+offset_right = -371.0
+offset_bottom = -349.00003
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(13.419206, 27.363453)
+text = "You lost"
+
+[node name="Button" type="Button" parent="." unique_id=981193289]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -493.0
+offset_top = 205.0
+offset_right = 493.0
+offset_bottom = 367.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "ok..."
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

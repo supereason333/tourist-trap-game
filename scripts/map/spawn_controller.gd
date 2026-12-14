@@ -8,6 +8,7 @@ signal all_finished
 @export var spawn_node:Node2D
 
 var current_wave = -1
+var spawning := false
 
 var world:GameWorld
 

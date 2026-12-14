@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://3u5b0l3357cr"]
+
+[ext_resource type="Script" uid="uid://bjo2dwiioff6w" path="res://scripts/enemy/enemy.gd" id="1_fotwg"]
+[ext_resource type="Texture2D" uid="uid://bxl71pw6tcoss" path="res://assets/internet_images/musk.jpeg" id="2_fotwg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8e3ao"]
+radius = 17.888544
+
+[node name="Enemy" type="Area2D" unique_id=289497280]
+collision_mask = 0
+script = ExtResource("1_fotwg")
+speed = 35.0
+start_cash = 850000000000.0
+metadata/_custom_type_script = "uid://bjo2dwiioff6w"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=44070769]
+scale = Vector2(0.07692308, 0.07692308)
+texture = ExtResource("2_fotwg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=194377812]
+shape = SubResource("CircleShape2D_8e3ao")

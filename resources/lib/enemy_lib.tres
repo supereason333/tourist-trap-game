@@ -3,11 +3,23 @@
 [ext_resource type="PackedScene" uid="uid://bjx7pxrtib1b0" path="res://scenes/enemies/enemy.tscn" id="1_ltqux"]
 [ext_resource type="Script" uid="uid://b53gkpm3pe1hk" path="res://scripts/enemy/enemy_lib.gd" id="1_lwkcf"]
 [ext_resource type="PackedScene" uid="uid://bjmr0lc154cfp" path="res://scenes/enemies/fast_enemy.tscn" id="2_wne7b"]
+[ext_resource type="PackedScene" uid="uid://cmnwuxkxbn5wo" path="res://scenes/enemies/rich_enemy.tscn" id="3_nhlpn"]
+[ext_resource type="PackedScene" uid="uid://ce2pcnofd3mu5" path="res://scenes/enemies/very_rich_enemy.tscn" id="4_2qw2a"]
+[ext_resource type="PackedScene" uid="uid://3u5b0l3357cr" path="res://scenes/enemies/elon_musk.tscn" id="5_rteph"]
+[ext_resource type="PackedScene" uid="uid://v2gm6ioujnmw" path="res://scenes/enemies/boss_1.tscn" id="6_cl7oc"]
+[ext_resource type="PackedScene" uid="uid://f0evutai8jbe" path="res://scenes/enemies/boss_2.tscn" id="7_wt13m"]
+[ext_resource type="PackedScene" uid="uid://dyj5upv5j8u41" path="res://scenes/enemies/boss_fast.tscn" id="8_65n4k"]
 
 [resource]
 script = ExtResource("1_lwkcf")
 lib = Dictionary[StringName, PackedScene]({
-&"enemy": ExtResource("1_ltqux"),
-&"fast_enemy": ExtResource("2_wne7b")
+&"boss_1": ExtResource("6_cl7oc"),
+&"boss_2": ExtResource("7_wt13m"),
+&"boss_fast": ExtResource("8_65n4k"),
+&"elon_musk": ExtResource("5_rteph"),
+&"fast": ExtResource("2_wne7b"),
+&"normal": ExtResource("1_ltqux"),
+&"rich": ExtResource("3_nhlpn"),
+&"very_rich": ExtResource("4_2qw2a")
 })
 metadata/_custom_type_script = "uid://b53gkpm3pe1hk"

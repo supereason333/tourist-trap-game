@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bwp4wxhywe8rr"]
+
+[ext_resource type="Script" uid="uid://bri5wxdts7dgw" path="res://scripts/towers/gotham_chess.gd" id="1_20bo2"]
+[ext_resource type="SphereMesh" uid="uid://bg4kemn1gxvsf" path="res://resources/round_mesh.tres" id="2_eilx2"]
+[ext_resource type="PackedScene" uid="uid://b2ssn3ygyblsi" path="res://scenes/towers/placement_blocker.tscn" id="3_sn667"]
+[ext_resource type="Texture2D" uid="uid://lok0t04l7uv0" path="res://assets/internet_images/gothamchess.png" id="4_20bo2"]
+[ext_resource type="Script" uid="uid://mca2eu0wjmge" path="res://scenes/towers/eye_draw.gd" id="5_0ejpr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xu367"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5kelj"]
+radius = 643.0008
+
+[sub_resource type="SphereMesh" id="SphereMesh_kuas2"]
+
+[node name="GothamChess" type="Area2D" unique_id=1270674154 node_paths=PackedStringArray("tower_blocker_display", "tower_vision", "tower_hover_preview")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_20bo2")
+tower_blocker_display = NodePath("TowerBlockerDisp")
+tower_vision = NodePath("Vision")
+tower_hover_preview = NodePath("HoverPreview")
+metadata/_custom_type_script = "uid://cgbreypglvr40"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968545495]
+shape = SubResource("CircleShape2D_xu367")
+
+[node name="Vision" type="Area2D" parent="." unique_id=143462560]
+visible = false
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vision" unique_id=239310161]
+shape = SubResource("CircleShape2D_5kelj")
+
+[node name="Timer" type="Timer" parent="." unique_id=573030867]
+wait_time = 0.4
+
+[node name="TowerBlockerDisp" type="MeshInstance2D" parent="." unique_id=951405776]
+visible = false
+modulate = Color(1, 0, 0, 1)
+z_index = -2
+scale = Vector2(20, 20)
+mesh = ExtResource("2_eilx2")
+
+[node name="HoverPreview" type="Node2D" parent="." unique_id=1179324655]
+
+[node name="VisionDisp" type="MeshInstance2D" parent="HoverPreview" unique_id=274819029]
+modulate = Color(1, 1, 1, 0.08235294)
+position = Vector2(0, 0.00035910748)
+scale = Vector2(1285.456, 1285.456)
+mesh = SubResource("SphereMesh_kuas2")
+
+[node name="PlacementBlocker" parent="." unique_id=234804661 instance=ExtResource("3_sn667")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1005792327]
+position = Vector2(1, 18)
+scale = Vector2(0.27692306, 0.2769231)
+texture = ExtResource("4_20bo2")
+
+[node name="Eye1" type="Node2D" parent="." unique_id=283492011]
+position = Vector2(-10, 12)
+
+[node name="Eye2" type="Node2D" parent="." unique_id=2067859242]
+position = Vector2(10, 10)
+
+[node name="EyeDraw" type="Node2D" parent="." unique_id=996030902]
+z_index = 100
+script = ExtResource("5_0ejpr")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timeout"]

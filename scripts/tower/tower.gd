@@ -23,6 +23,8 @@ func _ready() -> void:
 	if tower_vision:
 		tower_vision.area_entered.connect(__on_area_entered)
 		tower_vision.area_exited.connect(__on_area_exited)
+		var collision:CollisionShape2D = tower_vision.get_child(0)
+		collision.shape = collision.shape.duplicate()
 	tower_hover_preview.hide()
 	_tower_init()
 

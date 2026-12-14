@@ -27,6 +27,7 @@ func _ready() -> void:
 
 	movement_controller.all_enemies_dead.connect(_all_enemies_dead)
 	spawn_controller.all_finished.connect(_all_finished)
+	spawn_controller.wave_finished.connect(_on_wave_finished)
 
 	if !Global.skip_fish:
 		fish.text = "Hey!"
@@ -54,6 +55,8 @@ func _ready() -> void:
 		Global.cash += 140
 		await wait(2)
 		fish.hide()
+	else:
+		Global.cash += 140
 
 	var arrows:Node2D = $Arrows
 	for i in range(5, 0, -1):
@@ -174,7 +177,12 @@ func get_next_point(cur: int) -> int:
 	return connections[cur]
 
 func _all_enemies_dead() -> void:
+	if spawn_controller.spawning: return
 	next_wave()
+
+func _on_wave_finished(_w:int) -> void:
+	if $Enemies.get_children().is_empty():
+		next_wave()
 
 func next_wave() -> void:
 	if between_waves: return
@@ -207,6 +215,15 @@ func next_wave() -> void:
 func _all_finished() -> void:
 	print("All finished")
 
+	fish.text = "Wow, you did it!"
+	await wait(3)
+	fish.text = "You actually made me so much money thank you"
+	await wait(3)
+	fish.text = "ok good bye now"
+	await wait(3)
+
+	get_tree().change_scene_to_file('uid://wwh8rvsb38w4')
+
 func wait(secs:float) -> void:
 	await get_tree().create_timer(secs).timeout
 
@@ -214,7 +231,14 @@ func _on_wave_timeout_timeout() -> void:
 	next_wave()
 
 func _game_lost() -> void:
+	print("game lost :(")
 	$Enemies.queue_free()
 	$SpawnController.queue_free()
 	$MovementController.queue_free()
 	$WaveTimeout.queue_free()
+
+	fish.text = "You lost us too much money, unacceptable"
+
+	await get_tree().create_timer(5).timeout
+
+	get_tree().change_scene_to_file("uid://beh36bn3fglrl")

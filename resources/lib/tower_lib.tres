@@ -11,6 +11,46 @@
 [ext_resource type="Texture2D" uid="uid://due31id7nx3ch" path="res://assets/map.png" id="5_ytn8b"]
 [ext_resource type="PackedScene" uid="uid://hsp7shksyiti" path="res://scenes/towers/farm_display.tscn" id="9_ijc05"]
 [ext_resource type="PackedScene" uid="uid://evvroepgm8y6" path="res://scenes/towers/farm.tscn" id="10_jynis"]
+[ext_resource type="PackedScene" uid="uid://cdvyyyjos5d26" path="res://scenes/towers/gotham_chess_display.tscn" id="11_6cecq"]
+[ext_resource type="PackedScene" uid="uid://bwp4wxhywe8rr" path="res://scenes/towers/gotham_chess.tscn" id="12_jmig2"]
+[ext_resource type="Texture2D" uid="uid://lok0t04l7uv0" path="res://assets/internet_images/gothamchess.png" id="13_e4j87"]
+
+[sub_resource type="Resource" id="Resource_fu0w6"]
+script = ExtResource("5_mso7u")
+name = "Kumquat"
+desc = "Grow kumquats"
+cost = 100.0
+metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
+
+[sub_resource type="Resource" id="Resource_c12n5"]
+script = ExtResource("5_mso7u")
+name = "Irrigation"
+desc = "Better produce"
+cost = 175.0
+metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
+
+[sub_resource type="Resource" id="Resource_27xkt"]
+script = ExtResource("5_mso7u")
+name = "Farming equipment"
+desc = "Productivity"
+cost = 700.0
+metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
+
+[sub_resource type="Resource" id="Resource_0c43h"]
+script = ExtResource("5_mso7u")
+name = "High tech AI fruit"
+desc = "Don't ask me how it works"
+cost = 1200.0
+metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
+
+[sub_resource type="Resource" id="Resource_a2v0e"]
+script = ExtResource("1_caemq")
+scene = ExtResource("10_jynis")
+preview_scene = ExtResource("9_ijc05")
+start_cost = 100.0
+texture = ExtResource("3_0mx8r")
+upgrades = Array[ExtResource("5_mso7u")]([SubResource("Resource_fu0w6"), SubResource("Resource_c12n5"), SubResource("Resource_27xkt"), SubResource("Resource_0c43h")])
+metadata/_custom_type_script = "uid://bp7kqfltow2om"
 
 [sub_resource type="Resource" id="Resource_ijc05"]
 script = ExtResource("5_mso7u")
@@ -31,7 +71,7 @@ metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
 script = ExtResource("5_mso7u")
 name = "Supply chain"
 desc = "Buying fruit bulk directly from growers allow cheaper prices and greater profits"
-cost = 300.0
+cost = 600.0
 metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
 
 [sub_resource type="Resource" id="Resource_jynis"]
@@ -39,7 +79,7 @@ script = ExtResource("5_mso7u")
 name = "Shopfront overhaul"
 desc = "Impressing all the tourists with this one. 
 Greatly increases profits, reach and speed. "
-cost = 800.0
+cost = 1600.0
 metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
 
 [sub_resource type="Resource" id="Resource_6u08e"]
@@ -49,6 +89,22 @@ preview_scene = ExtResource("5_rt4mw")
 start_cost = 70.0
 texture = ExtResource("5_ytn8b")
 upgrades = Array[ExtResource("5_mso7u")]([SubResource("Resource_ijc05"), SubResource("Resource_rt4mw"), SubResource("Resource_mso7u"), SubResource("Resource_jynis")])
+metadata/_custom_type_script = "uid://bp7kqfltow2om"
+
+[sub_resource type="Resource" id="Resource_xuc5l"]
+script = ExtResource("5_mso7u")
+name = "???"
+desc = "You prolly dont need it"
+cost = 99999999999.0
+metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
+
+[sub_resource type="Resource" id="Resource_ek7f4"]
+script = ExtResource("1_caemq")
+scene = ExtResource("12_jmig2")
+preview_scene = ExtResource("11_6cecq")
+start_cost = 50000.0
+texture = ExtResource("13_e4j87")
+upgrades = Array[ExtResource("5_mso7u")]([SubResource("Resource_xuc5l")])
 metadata/_custom_type_script = "uid://bp7kqfltow2om"
 
 [sub_resource type="Resource" id="Resource_6yhqn"]
@@ -88,48 +144,12 @@ texture = ExtResource("3_0mx8r")
 upgrades = Array[ExtResource("5_mso7u")]([SubResource("Resource_6yhqn"), SubResource("Resource_6cecq"), SubResource("Resource_jmig2"), SubResource("Resource_e4j87")])
 metadata/_custom_type_script = "uid://bp7kqfltow2om"
 
-[sub_resource type="Resource" id="Resource_fu0w6"]
-script = ExtResource("5_mso7u")
-name = "Kumquat"
-desc = "Grow kumquats"
-cost = 100.0
-metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
-
-[sub_resource type="Resource" id="Resource_c12n5"]
-script = ExtResource("5_mso7u")
-name = "Irrigation"
-desc = "Better produce"
-cost = 175.0
-metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
-
-[sub_resource type="Resource" id="Resource_27xkt"]
-script = ExtResource("5_mso7u")
-name = "Farming equipment"
-desc = "Productivity"
-cost = 700.0
-metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
-
-[sub_resource type="Resource" id="Resource_0c43h"]
-script = ExtResource("5_mso7u")
-name = "High tech AI fruit"
-desc = "Don't ask me how it works"
-cost = 1200.0
-metadata/_custom_type_script = "uid://b6gqpfet7bsmx"
-
-[sub_resource type="Resource" id="Resource_a2v0e"]
-script = ExtResource("1_caemq")
-scene = ExtResource("10_jynis")
-preview_scene = ExtResource("9_ijc05")
-start_cost = 100.0
-texture = ExtResource("3_0mx8r")
-upgrades = Array[ExtResource("5_mso7u")]([SubResource("Resource_fu0w6"), SubResource("Resource_c12n5"), SubResource("Resource_27xkt"), SubResource("Resource_0c43h")])
-metadata/_custom_type_script = "uid://bp7kqfltow2om"
-
 [resource]
 script = ExtResource("1_lcrc7")
 lib = Dictionary[StringName, ExtResource("1_caemq")]({
 &"farm": SubResource("Resource_a2v0e"),
 &"fruit_stall": SubResource("Resource_6u08e"),
+&"gotham_chess": SubResource("Resource_ek7f4"),
 &"slow_tower": SubResource("Resource_0mx8r")
 })
 metadata/_custom_type_script = "uid://nnwm3nfdskul"

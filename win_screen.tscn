@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://wwh8rvsb38w4"]
+
+[ext_resource type="Texture2D" uid="uid://b5o5j1euvbxc" path="res://assets/internet_images/fish.jpg" id="1_l2arl"]
+[ext_resource type="Script" uid="uid://cc1ctk7o5rw64" path="res://win_screen.gd" id="1_wmwda"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wmwda"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 1000.0
+gravity = Vector3(0, 98, 0)
+
+[node name="WinScreen" type="Control" unique_id=60985039]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wmwda")
+
+[node name="Label" type="Label" parent="." unique_id=1328996295]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -598.9999
+offset_top = -233.0
+offset_right = -509.99988
+offset_bottom = -210.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(12.485498, 13.53493)
+text = "You WIN!!!!!"
+
+[node name="Button" type="Button" parent="." unique_id=1799905689]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -276.0
+offset_top = 78.0
+offset_right = 299.35498
+offset_bottom = 442.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Yay!!!"
+
+[node name="Control" type="Control" parent="." unique_id=45178775]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Control" unique_id=1285477396]
+modulate = Color(1, 1, 1, 0.29411766)
+z_index = -6
+position = Vector2(34, 22)
+texture = ExtResource("1_l2arl")
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_wmwda")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

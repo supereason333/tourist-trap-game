@@ -294,7 +294,7 @@ global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
 [node name="WaveTimeout" type="Timer" parent="." unique_id=702754436]
-wait_time = 10.0
+wait_time = 120.0
 
 [node name="SpawnController" type="Node" parent="." unique_id=1428373663 node_paths=PackedStringArray("spawn_node")]
 script = ExtResource("3_aqk2v")
@@ -375,7 +375,7 @@ modulate = Color(1, 0, 0, 0.7019608)
 z_index = -2
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=636201085]
-modulate = Color(1, 1, 1, 0.18431373)
+modulate = Color(1, 1, 1, 0.5647059)
 z_index = -5
 clip_contents = true
 offset_right = 1920.0
@@ -530,6 +530,7 @@ layout_mode = 2
 text = "Sell: $0.0"
 
 [node name="MoneyButton" type="Button" parent="CanvasLayer/MarginContainer/UI" unique_id=1900864171]
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0

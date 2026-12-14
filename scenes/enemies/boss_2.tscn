@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://f0evutai8jbe"]
+
+[ext_resource type="Script" uid="uid://bjo2dwiioff6w" path="res://scripts/enemy/enemy.gd" id="1_8w7fc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8e3ao"]
+radius = 17.888544
+
+[sub_resource type="QuadMesh" id="QuadMesh_8w7fc"]
+
+[node name="Enemy" type="Area2D" unique_id=289497280]
+collision_mask = 0
+script = ExtResource("1_8w7fc")
+speed = 40.0
+start_cash = 2000.0
+metadata/_custom_type_script = "uid://bjo2dwiioff6w"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=194377812]
+shape = SubResource("CircleShape2D_8e3ao")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1668291813]
+modulate = Color(1, 0.20392157, 0.20392157, 1)
+scale = Vector2(32, 32)
+mesh = SubResource("QuadMesh_8w7fc")

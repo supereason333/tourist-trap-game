@@ -17,4 +17,4 @@ var lost_revenue := 0.0:
 
 var cash := 0.0
 
-var skip_fish := false
+var skip_fish := true
