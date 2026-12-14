@@ -28,31 +28,32 @@ func _ready() -> void:
 	movement_controller.all_enemies_dead.connect(_all_enemies_dead)
 	spawn_controller.all_finished.connect(_all_finished)
 
-	fish.text = "Hey!"
-	await wait(3)
-	fish.text = "You see that?"
-	flash_circle()
-	await wait(3)
-	fish.text = "That's Canton Tower, major tourist spot"
-	await wait(3)
-	fish.text = "Major issue though,"
-	await wait(2)
-	fish.text = "We are not making enough cash"
-	await wait(2)
-	fish.text = "Tourists come and see it then leaves"
-	await wait(2)
-	fish.text = "With all their remaining cash of course"
-	await wait(2)
-	fish.text = "You see where im going right?"
-	await wait(2)
-	fish.text = "We need to open shops and charge these tourists of all their money"
-	await wait(2)
-	fish.text = "BEFORE they get to the tower, otherwise we risk losing profit!"
-	await wait(2)
-	fish.text = "Heres $100 to get you started"
-	Global.cash += 100
-	await wait(2)
-	fish.hide()
+	if !Global.skip_fish:
+		fish.text = "Hey!"
+		await wait(3)
+		fish.text = "You see that?"
+		flash_circle()
+		await wait(3)
+		fish.text = "That's Canton Tower, major tourist spot"
+		await wait(3)
+		fish.text = "Major issue though,"
+		await wait(2)
+		fish.text = "We are not making enough cash"
+		await wait(2)
+		fish.text = "Tourists come and see it then leaves"
+		await wait(2)
+		fish.text = "With all their remaining cash of course"
+		await wait(2)
+		fish.text = "You see where im going right?"
+		await wait(2)
+		fish.text = "We need to open shops and charge these tourists of all their money"
+		await wait(2)
+		fish.text = "BEFORE they get to the tower, otherwise we risk losing profit!"
+		await wait(2)
+		fish.text = "Heres $140 to get you started"
+		Global.cash += 140
+		await wait(2)
+		fish.hide()
 
 	var arrows:Node2D = $Arrows
 	for i in range(5, 0, -1):

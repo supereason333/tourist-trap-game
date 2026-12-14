@@ -16,3 +16,5 @@ var lost_revenue := 0.0:
 			game_lost.emit()
 
 var cash := 0.0
+
+var skip_fish := false

@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://c8y6brdds5h1n" path="res://money_button.gd" id="11_ic0uy"]
 [ext_resource type="Script" uid="uid://cwx1feh5otmo0" path="res://fish.gd" id="12_2o6r5"]
 [ext_resource type="Texture2D" uid="uid://b5o5j1euvbxc" path="res://assets/internet_images/fish.jpg" id="12_k3n1d"]
+[ext_resource type="Script" uid="uid://yyv3nf8uviao" path="res://main_menu_button.gd" id="14_70uel"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ioo17"]
 
@@ -76,15 +77,11 @@ path_tree_root = NodePath("PathNode")
 spawn_controller = NodePath("SpawnController")
 movement_controller = NodePath("MovementController")
 
-[node name="WaveTimeout" type="Timer" parent="." unique_id=702754436]
-wait_time = 10.0
-
 [node name="PathNode" type="Node2D" parent="." unique_id=2039909187]
 position = Vector2(968, 699)
 script = ExtResource("2_fj7yv")
 global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
-metadata/_edit_lock_ = true
 
 [node name="PathNode" type="Node2D" parent="PathNode" unique_id=799347872]
 position = Vector2(3, 81)
@@ -124,6 +121,48 @@ metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
 [node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode" unique_id=555492823]
 position = Vector2(-38, -154)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode" unique_id=798324797]
+position = Vector2(236, 82)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=495241449]
+position = Vector2(248, 23)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=81261509]
+position = Vector2(64, 15)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1691319321]
+position = Vector2(10, 183)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1202184671]
+position = Vector2(13, 151)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1427367569]
+position = Vector2(-19, 121)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=483892600]
+position = Vector2(-309, -21)
 script = ExtResource("2_fj7yv")
 global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
@@ -194,18 +233,6 @@ script = ExtResource("2_fj7yv")
 global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
 
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode" unique_id=1864606681]
-position = Vector2(-3, -112)
-script = ExtResource("2_fj7yv")
-global_move = false
-metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
-
-[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1101530349]
-position = Vector2(-25, -135)
-script = ExtResource("2_fj7yv")
-global_move = false
-metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
-
 [node name="PathNode2" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode" unique_id=1707225458]
 position = Vector2(-76, -29)
 script = ExtResource("2_fj7yv")
@@ -235,6 +262,39 @@ position = Vector2(-200, 18)
 script = ExtResource("2_fj7yv")
 global_move = false
 metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode" unique_id=1215686442]
+position = Vector2(7, 90)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1711251689]
+position = Vector2(133, 33)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1765098595]
+position = Vector2(-115, 71)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1115317079]
+position = Vector2(181, 49)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="PathNode" type="Node2D" parent="PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode2/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode/PathNode" unique_id=1375919111]
+position = Vector2(176, -3)
+script = ExtResource("2_fj7yv")
+global_move = false
+metadata/_custom_type_script = "uid://bt2sgpokxbx6w"
+
+[node name="WaveTimeout" type="Timer" parent="." unique_id=702754436]
+wait_time = 10.0
 
 [node name="SpawnController" type="Node" parent="." unique_id=1428373663 node_paths=PackedStringArray("spawn_node")]
 script = ExtResource("3_aqk2v")
@@ -482,7 +542,6 @@ script = ExtResource("11_ic0uy")
 
 [node name="Fish" type="Control" parent="CanvasLayer/MarginContainer/UI" unique_id=1044307380]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -494,20 +553,20 @@ script = ExtResource("12_2o6r5")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/MarginContainer/UI/Fish" unique_id=1455633514]
 layout_mode = 0
-offset_left = 193.0
-offset_top = -419.0
-offset_right = 559.1478
-offset_bottom = -174.0
+offset_left = 72.0
+offset_top = -580.0
+offset_right = 438.14783
+offset_bottom = -335.0
 texture = ExtResource("12_k3n1d")
 expand_mode = 1
 
 [node name="Control" type="Control" parent="CanvasLayer/MarginContainer/UI/Fish" unique_id=1360110766]
 layout_mode = 1
 anchors_preset = 0
-offset_left = 662.0
-offset_top = -549.0
-offset_right = 662.0
-offset_bottom = -549.0
+offset_left = 541.0
+offset_top = -710.0
+offset_right = 541.0
+offset_bottom = -710.0
 
 [node name="SpeechBubble" type="MeshInstance2D" parent="CanvasLayer/MarginContainer/UI/Fish/Control" unique_id=1738880828]
 scale = Vector2(479.61053, 206.25005)
@@ -538,6 +597,20 @@ label_settings = SubResource("LabelSettings_hiqwa")
 horizontal_alignment = 1
 autowrap_mode = 3
 
+[node name="MainMenuButton" type="Button" parent="CanvasLayer/MarginContainer/UI" unique_id=1113777451]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Main menu"
+script = ExtResource("14_70uel")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1990333699]
 offset = Vector2(960, 540)
 
@@ -551,7 +624,8 @@ visible = false
 modulate = Color(0, 1, 0, 1)
 
 [node name="1" type="MeshInstance2D" parent="Arrows" unique_id=1298101636]
-position = Vector2(336, 272)
+position = Vector2(582, 511)
+rotation = 3.0966895
 scale = Vector2(100, 8)
 mesh = SubResource("BoxMesh_ioo17")
 
@@ -561,21 +635,9 @@ rotation = -1.5707964
 scale = Vector2(4.7509937, 0.42048657)
 mesh = SubResource("PrismMesh_wse8f")
 
-[node name="2" type="MeshInstance2D" parent="Arrows" unique_id=226398956]
-position = Vector2(751, 83.99997)
-rotation = 1.5707964
-scale = Vector2(100, 8)
-mesh = SubResource("BoxMesh_ioo17")
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="Arrows/2" unique_id=351668186]
-position = Vector2(0.6999999, 9.298118e-16)
-rotation = -1.5707964
-scale = Vector2(4.7509937, 0.42048657)
-mesh = SubResource("PrismMesh_wse8f")
-
 [node name="3" type="MeshInstance2D" parent="Arrows" unique_id=271970215]
-position = Vector2(1080, 85.99999)
-rotation = 1.5707964
+position = Vector2(1386.9999, 570.00006)
+rotation = 0.069429055
 scale = Vector2(100, 8)
 mesh = SubResource("BoxMesh_ioo17")
 
@@ -602,3 +664,4 @@ mesh = SubResource("PrismMesh_wse8f")
 [connection signal="pressed" from="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox/UpgradeButton" to="CanvasLayer/MarginContainer/UI/TowerUpgrader" method="_on_upgrade_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/MarginContainer/UI/TowerUpgrader/VBox/SellButton" to="CanvasLayer/MarginContainer/UI/TowerUpgrader" method="_on_sell_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/MarginContainer/UI/MoneyButton" to="CanvasLayer/MarginContainer/UI/MoneyButton" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/UI/MainMenuButton" to="CanvasLayer/MarginContainer/UI/MainMenuButton" method="_on_pressed"]
